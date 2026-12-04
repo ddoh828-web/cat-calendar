@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f08a24">
+<meta name="apple-mobile-web-app-title" content="고양이 캘린더">
 <title>고양이 캘린더</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,14 +106,37 @@ textarea{width:100%;margin-top:10px;min-height:70px;border:1px solid var(--line)
 @media(min-width:1101px){main{grid-template-columns:320px minmax(0,2fr) minmax(0,1fr);max-width:1640px}}
 @media(max-width:1100px){.menu{display:inline-block}.x{display:block}.side{position:fixed;top:0;left:0;bottom:0;width:min(340px,90vw);max-height:none;border-radius:0 16px 16px 0;z-index:20;transform:translateX(-105%);visibility:hidden;transition:transform .2s,visibility .2s}.side.open{transform:none;visibility:visible}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.day{min-height:62px;padding:4px}.p{font-size:0;width:9px;height:9px;padding:0;border-radius:50%}.p.due{width:9px;height:9px}.nav h2{font-size:24px}.cats{margin-left:0}}
+@media(max-width:600px){
+header{padding:12px 16px;gap:10px}
+h1{font-size:26px;gap:8px}
+h1 svg{width:30px;height:30px}
+.menu{margin-left:auto;min-width:44px;padding:0 12px;font-size:20px;line-height:1}
+.ml{display:none}
+.cats{margin:0 -16px;padding:0 16px 2px;width:calc(100% + 32px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.cat{flex:none;min-height:40px;padding:4px 14px}
+main{padding:12px 12px 32px;gap:16px}
+.sample{font-size:13px;padding:8px 10px}
+.nav{gap:6px;margin-bottom:8px}
+.nav h2{font-size:24px;margin:0 4px}
+.status{order:5;width:100%;margin:0;font-size:12px}
+.day{min-height:58px;padding:3px}
+.day .n{font-size:13px;width:24px;height:24px}
+.pills{gap:2px;padding-left:2px}
+.p{font-size:0;width:8px;height:8px;padding:0;border-radius:50%}
+.p.due{width:8px;height:8px;border-width:1.5px}
+.legend{font-size:12px;gap:4px 10px}
+.box{padding:14px;border-radius:14px}
+.box h3{font-size:22px;margin-bottom:10px}
+.t{font-size:13px;padding:6px 8px}
+.side .row input,.side .row select,.side .crow input{font-size:16px}
+}
 @media(prefers-reduced-motion:no-preference){.t i,.day{transition:background .15s}}
 </style>
 </head>
 <body>
 <header>
   <h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34 V12 L13 4 L18 12 H22 L27 4 L34 12 V34 Z" fill="#231c16"/><circle cx="14.5" cy="21" r="2.4" fill="#f08a24"/><circle cx="25.5" cy="21" r="2.4" fill="#f08a24"/><path d="M18.5 26 h3 l-1.5 2z" fill="#e8507a"/></svg>고양이 캘린더</h1>
-  <button class="menu" id="menu" aria-controls="settings">항목 · 고양이 관리</button>
+  <button class="menu" id="menu" aria-controls="settings" aria-label="항목 · 고양이 관리"><span aria-hidden="true">☰</span><span class="ml"> 항목 · 고양이 관리</span></button>
   <div class="cats" id="cats"></div>
 </header>
 <div class="scrim" id="scrim" hidden></div>
@@ -146,7 +171,7 @@ textarea{width:100%;margin-top:10px;min-height:70px;border:1px solid var(--line)
     <div class="legend" id="legend"></div>
   </section>
   <aside>
-    <div class="box">
+    <div class="box" id="dayBox">
       <h3 id="dayTitle"></h3>
       <div class="tg" id="toggles"></div>
       <textarea id="memo" placeholder="메모 (예: 사료 바꿈, 토한 모양, 병원 비용)"></textarea>
@@ -351,7 +376,10 @@ function renderSettings(){
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b||!S)return;
   if(b.dataset.cat){S.cur=b.dataset.cat;save('settings');render()}
-  else if(b.dataset.k){sel=b.dataset.k;const d=parse(sel);if(d.getMonth()!==view.m){view={y:d.getFullYear(),m:d.getMonth()}}render()}
+  else if(b.dataset.k){
+    sel=b.dataset.k;const d=parse(sel);if(d.getMonth()!==view.m){view={y:d.getFullYear(),m:d.getMonth()}}render();
+    if(matchMedia('(max-width:900px)').matches)$('dayBox').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  }
   else if(b.dataset.t){
     const e=entry(sel,true),i=e.d.indexOf(b.dataset.t);
     if(i>=0)e.d.splice(i,1);else e.d.push(b.dataset.t);
