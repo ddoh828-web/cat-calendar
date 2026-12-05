@@ -175,7 +175,7 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 #mTitle .age{align-self:flex-end;margin-left:-2px;padding:2px 9px;border-radius:999px;background:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.08));font:400 12px/1.4 "Noto Sans KR",sans-serif;letter-spacing:0;color:var(--mut)}
 #mTitle .my i{display:block;width:1px;height:.85em;background:currentColor;opacity:.55}
 .calfoot{display:flex;justify-content:flex-end;margin-top:12px}
-.dueTg{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 16px 0 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;color:var(--ink)}
+.dueTg{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;color:var(--ink)}
 .dueTg .paw{color:var(--latte);font-size:15px;transform:rotate(-12deg)}
 .box>.t:last-child{border-bottom:0}
 .hd{font-size:13px;color:var(--mut);margin:14px 0 4px}
@@ -205,7 +205,7 @@ body::after{width:200px;height:390px}
 .sheet{padding:26px 14px 22px;border-radius:28px}
 .sh{margin-bottom:22px}
 .sh .ctl{width:100%}
-.sh .ctl .txt{margin-left:auto}
+.sh .ctl .dueTg{margin-left:auto}
 .box{padding:6px 16px;border-radius:22px}
 .it b{font-size:15px}
 .calsheet{padding:24px 8px 18px}
@@ -239,12 +239,11 @@ body::after{width:200px;height:390px}
         <div class="ctl">
           <button class="ib" id="prev" aria-label="이전 달">‹</button>
           <button class="ib" id="next" aria-label="다음 달">›</button>
-          <button class="ib txt" id="today">오늘</button>
+          <button class="dueTg" data-due-tg aria-pressed="true"><i class="paw" aria-hidden="true"></i><span id="dueTxt">예정 숨기기</span></button>
         </div>
       </header>
       <div class="grid" id="grid"></div>
       <section class="note" id="note" aria-live="polite"></section>
-      <div class="calfoot"><button class="dueTg" data-due-tg aria-pressed="true"><i class="paw" aria-hidden="true"></i><span id="dueTxt">예정 숨기기</span></button></div>
     </main>
   </div>
 </div>
@@ -579,7 +578,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-06d';
+const APP_VERSION='2026-12-06e';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
