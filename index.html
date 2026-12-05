@@ -451,8 +451,7 @@ function renderDay(){
   $('dTitle').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`;
   $('rSub').textContent=`( ${curCat().name} | ${sel===TK?'오늘':d.getFullYear()+'년'} )`;
   const row=t=>`<button class="t" data-t="${esc(t.id)}" style="--c:${esc(t.color)}" aria-pressed="${!!(e&&e.d.includes(t.id))}"><i></i><span>${esc(t.name)}</span><b class="sw" aria-hidden="true"></b></button>`;
-  const care=S.types.filter(t=>t.kind!=='health'),hl=S.types.filter(t=>t.kind==='health');
-  $('toggles').innerHTML=(care.length?`<div class="g"><div class="gl">관리</div><div class="box b2"><div class="tg">${care.map(row).join('')}</div></div></div>`:'')+(hl.length?`<div class="g"><div class="gl">건강</div><div class="box b5"><div class="tg">${hl.map(row).join('')}</div></div></div>`:'');
+  $('toggles').innerHTML=S.types.length?`<div class="g"><div class="gl">관리 항목</div><div class="box b2"><div class="tg">${S.types.map(row).join('')}</div></div></div>`:'';
   if(document.activeElement!==$('memo'))$('memo').value=e?e.m:'';
 }
 function renderSettings(){
@@ -540,7 +539,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05r';
+const APP_VERSION='2026-12-05s';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
