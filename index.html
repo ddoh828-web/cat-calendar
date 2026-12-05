@@ -63,7 +63,9 @@ body:has(dialog[open]){overflow:hidden}
 .dlg .disp{font-size:clamp(24px,3vw,32px)}
 .dlg .sh{margin-bottom:20px;align-items:flex-start}
 .dlg .sh .ctl{width:auto}
-.x{font-size:15px}
+.ib.x{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:0;color:var(--ink)}
+.ib.x::before,.ib.x::after{content:"";grid-area:1/1;width:15px;height:1.6px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
+.ib.x::after{transform:rotate(-45deg)}
 
 .cats{display:flex;gap:8px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .cat{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--latte);background:var(--card);font-size:14px}
@@ -276,7 +278,7 @@ body::after{width:200px;height:390px}
     <div class="ctl">
       <button class="ib chev" id="dprev" aria-label="전날"></button>
       <button class="ib chev nx" id="dnext" aria-label="다음 날"></button>
-      <button class="ib x" data-close aria-label="닫기">✕</button>
+      <button class="ib x" data-close aria-label="닫기"></button>
     </div>
   </header>
   <div class="tl">
@@ -287,7 +289,7 @@ body::after{width:200px;height:390px}
 
 <dialog id="setDlg" class="dlg wide" aria-labelledby="sTitle"><div class="dlg-in" id="pg-items">
   <header class="sh"><div><h2 class="disp" id="sTitle">설정</h2><p>( <span id="status2">불러오는 중…</span> )</p></div>
-    <div class="ctl"><button class="ib x" data-close aria-label="닫기">✕</button></div>
+    <div class="ctl"><button class="ib x" data-close aria-label="닫기"></button></div>
   </header>
   <div class="tl">
     <div class="g"><div class="gl">화면</div><div class="box b3">
@@ -630,7 +632,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-06q';
+const APP_VERSION='2026-12-06r';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
