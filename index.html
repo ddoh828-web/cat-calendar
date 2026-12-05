@@ -13,7 +13,7 @@
 <title>고양이 캘린더</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, calm and refined, like a salon's printed booking calendar
    IDEA a warm-greige home app: a drawer of pages (홈·달력·기록·설정), one job per page
@@ -53,17 +53,13 @@ button{cursor:pointer}
 .sheet{padding:34px clamp(18px,4vw,44px) 30px;border-radius:36px;background:var(--sheet);border:1px solid var(--rim);box-shadow:0 18px 50px rgb(80 60 58/.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .sh{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 18px;margin:0 0 28px}
 .sh>div:first-child{flex:1 1 auto}
-.disp{font:400 clamp(36px,4.8vw,52px)/1.05 "Playfair Display","Noto Serif KR",serif;font-variant-numeric:lining-nums;margin:0;letter-spacing:-.01em}
-.disp i{font-style:italic}
+.disp{font:500 clamp(30px,4.2vw,42px)/1.2 "Noto Serif KR",serif;margin:0;letter-spacing:-.02em}
 .sh p{margin:10px 0 0;font-size:15px;color:var(--mut);font-weight:300;letter-spacing:.01em}
-.tl{--lw:64px;position:relative;display:grid;gap:14px}
-.tl::before{content:"";position:absolute;left:calc(var(--lw) + 10px);top:6px;bottom:6px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--ink) 55%,transparent)}
-.tl::after{content:"";position:absolute;left:calc(var(--lw) + 6px);top:0;width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--ink) 70%,transparent)}
-.g{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);gap:0 26px;align-items:start}
+.tl{display:grid;gap:22px}
+.g{display:grid;gap:10px}
 .g[hidden]{display:none}
-.gl{position:relative;padding-top:19px;font-size:13.5px;font-weight:500;line-height:1.35;letter-spacing:.06em;text-align:right}
-.gl small{display:block;font-size:11px;font-weight:400;letter-spacing:0;color:var(--mut)}
-.gl::after{content:"";position:absolute;right:-16px;top:23px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.gl{display:flex;align-items:center;gap:8px;padding-left:4px;font-size:15px;font-weight:700;line-height:1.3}
+.gl small{font:500 12px Outfit,"Noto Sans KR",sans-serif;color:var(--mut);padding:1px 9px;border-radius:999px;background:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.08))}
 .box{border-radius:26px;padding:8px 22px;background:var(--bx);color:var(--bxi,var(--ink))}
 .b1{--bx:light-dark(#c09d97,#5a4044)}
 .b2{--bx:light-dark(#ebe0c6,#4d4738)}
@@ -79,7 +75,7 @@ button{cursor:pointer}
 .b1 .late,.b5 .late{color:light-dark(#7c2f2a,#f2c1b8)}
 button.it:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .it[aria-pressed=true] b{text-decoration:line-through;opacity:.6}
-.hint{font-size:12px;color:var(--mut);margin:18px 0 0 calc(var(--lw,64px) + 26px)}
+.hint{font-size:12px;color:var(--mut);margin:16px 0 0 4px}
 .empty{padding:14px 0;font-size:14px;opacity:.8}
 .late{color:var(--pink)}
 .warn{margin:0 0 12px;font-size:13px;color:var(--pink)}
@@ -148,20 +144,10 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 .sh{margin-bottom:22px}
 .sh .ctl{width:100%}
 .sh .ctl .txt{margin-left:auto}
-.tl{--lw:46px}
-.g{gap:0 20px}
-.gl{font-size:12.5px;letter-spacing:0;padding-top:17px}
-.gl::after{right:-13px;top:21px}
-.tl::before{left:calc(var(--lw) + 7px)}
-.tl::after{left:calc(var(--lw) + 3px)}
 .box{padding:6px 16px;border-radius:22px}
 .it b{font-size:15px}
-.hint{margin-left:calc(46px + 20px)}
 .calsheet{padding:24px 8px 18px}
 .calsheet .sh{padding:0 8px}
-.stack::before,.stack::after,.stack .gl::after{display:none}
-.stack .g{grid-template-columns:minmax(0,1fr)}
-.stack .gl{text-align:left;padding:0 0 8px 6px;letter-spacing:.06em}
 .grid{gap:3px}
 .wd{font-size:12px}
 .day{min-height:66px;padding:4px 3px;border-radius:8px;gap:2px}
@@ -197,7 +183,7 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
     <section class="page" id="pg-home">
       <div id="sample"></div>
       <article class="sheet">
-        <header class="sh"><div><h1 class="disp">Care <i>Schedule</i></h1><p id="homeDate"></p></div></header>
+        <header class="sh"><div><h1 class="disp">관리 일정</h1><p id="homeDate"></p></div></header>
         <div class="tl" id="sched"></div>
         <p class="hint">오늘 칸의 항목을 누르면 완료로 체크돼요.</p>
       </article>
@@ -219,7 +205,7 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 
     <section class="page" id="pg-record">
       <article class="sheet">
-        <header class="sh"><div><h1 class="disp">Daily <i>Record</i></h1><p id="rSub"></p></div>
+        <header class="sh"><div><h1 class="disp">하루 기록</h1><p id="rSub"></p></div>
           <div class="ctl">
             <button class="ib" id="dprev" aria-label="전날">‹</button>
             <button class="ib" id="dnext" aria-label="다음 날">›</button>
@@ -235,8 +221,8 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 
     <section class="page" id="pg-items">
       <article class="sheet">
-        <header class="sh"><div><h1 class="disp">Care <i>Items</i></h1><p>( <span id="status2"></span> )</p></div></header>
-        <div class="tl stack">
+        <header class="sh"><div><h1 class="disp">관리 항목</h1><p>( <span id="status2"></span> )</p></div></header>
+        <div class="tl">
           <div class="g"><div class="gl">항목</div><div class="box b3">
             <p class="hd">짧은 이름은 달력 칸에 보이는 이름이에요. 주기 0은 반복 없이 기록만 하고, '건강'은 횟수를 따로 세요.</p>
             <div class="set" id="typeRows"></div>
@@ -462,7 +448,7 @@ function renderHome(){
 }
 function renderCal(){
   const {y,m}=view;
-  $('mTitle').innerHTML=`${MON[m]} <i>${y}</i>`;
+  $('mTitle').textContent=`${y}년 ${m+1}월`;
   $('mSub').textContent=`( ${curCat().name} | ${m+1}월 )`;
   const first=new Date(y,m,1),start=addD(first,-first.getDay());
   const last=new Date(y,m+1,0),cells=Math.ceil((first.getDay()+last.getDate())/7)*7;
@@ -570,7 +556,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05j';
+const APP_VERSION='2026-12-05k';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
