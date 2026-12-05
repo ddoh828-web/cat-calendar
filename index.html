@@ -99,6 +99,9 @@ button.it:hover b{text-decoration:underline;text-underline-offset:4px;text-decor
 .sample{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;margin-bottom:16px;border-radius:18px;background:var(--sheet);font-size:13px;color:var(--mut)}
 .ghost{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--latte);background:transparent;font-size:13px}
 .ib{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.ib.chev{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:0;color:var(--ink)}
+.ib.chev::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 2px 2px;border-radius:1px;transform:translateX(3px) rotate(45deg)}
+.ib.chev.nx::before{transform:translateX(-3px) rotate(-135deg)}
 .ib.txt{border-radius:999px;padding:0 16px;font-size:14px}
 .ctl{display:flex;gap:8px}
 /* calendar */
@@ -254,8 +257,8 @@ body::after{width:200px;height:390px}
     <main class="sheet calsheet">
       <header class="sh"><div><h1 class="disp" id="mTitle"></h1></div>
         <div class="ctl">
-          <button class="ib" id="prev" aria-label="이전 달">‹</button>
-          <button class="ib" id="next" aria-label="다음 달">›</button>
+          <button class="ib chev" id="prev" aria-label="이전 달"></button>
+          <button class="ib chev nx" id="next" aria-label="다음 달"></button>
           <button class="dueTg" data-due-tg aria-pressed="true"><i class="paw" aria-hidden="true"></i><span id="dueTxt">예정 숨기기</span></button>
         </div>
       </header>
@@ -268,8 +271,8 @@ body::after{width:200px;height:390px}
 <dialog id="dayDlg" class="dlg" aria-labelledby="dTitle"><div class="dlg-in">
   <header class="sh"><div><h2 class="disp" id="dTitle"></h2><p id="rSub"></p></div>
     <div class="ctl">
-      <button class="ib" id="dprev" aria-label="전날">‹</button>
-      <button class="ib" id="dnext" aria-label="다음 날">›</button>
+      <button class="ib chev" id="dprev" aria-label="전날"></button>
+      <button class="ib chev nx" id="dnext" aria-label="다음 날"></button>
       <button class="ib x" data-close aria-label="닫기">✕</button>
     </div>
   </header>
@@ -615,7 +618,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-06k';
+const APP_VERSION='2026-12-06l';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
