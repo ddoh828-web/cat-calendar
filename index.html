@@ -48,33 +48,37 @@ button{cursor:pointer}
 .cats{display:flex;gap:8px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .cat{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--latte);background:var(--card);font-size:14px}
 .cat[aria-pressed=true]{background:var(--wal);border-color:var(--wal);color:var(--van)}
-.card{background:var(--card);border-radius:24px;padding:22px}
-.h{font-size:20px;margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card{padding:18px 0 0;border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.h{font-size:21px;font-weight:400;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .h small{font:13px "Noto Sans KR",sans-serif;color:var(--mut)}
-.sample{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 16px;margin-bottom:18px;font-size:13px;color:var(--mut)}
+.sample{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 0 14px;margin-bottom:18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
 .ghost{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px}
 /* home */
-.hello{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;margin-bottom:22px}
-.hello h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0}
-.hello p{margin:6px 0 0;color:var(--mut)}
-.bigday{font-size:clamp(56px,8vw,84px);line-height:.85;color:var(--ink);font-weight:200}
-.todo{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin-bottom:20px}
-.task{position:relative;display:flex;flex-direction:column;gap:6px;min-height:150px;padding:18px;border-radius:22px;background:var(--card);border:0;text-align:left;overflow:hidden}
-.task::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--c)}
-.task b{font-weight:500;font-size:16px;line-height:1.35}
-.task .st{font-size:13px;color:var(--mut)}
-.task .st.late{color:var(--pink)}
-.task .go{margin-top:auto;align-self:flex-start;min-height:36px;padding:0 14px;border-radius:999px;background:var(--bg);font-size:13px;display:inline-flex;align-items:center;gap:6px}
-.task[aria-pressed=true] .go{background:var(--c);color:#fff}
-.empty{color:var(--mut);font-size:14px;padding:18px;background:var(--card);border-radius:22px}
-.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.ptitle{margin:6px 0 34px}
+.ptitle h1{font-size:clamp(30px,4.2vw,46px);line-height:1.15;margin:0;font-weight:400}
+.ptitle p{margin:8px 0 0;color:var(--mut);font-size:14px}
+.todo{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 36px}
+.task{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 0 22px;border:0;border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent);background:none;text-align:left;border-radius:0}
+.task::after{content:"›";position:absolute;top:-12px;right:-22px;font-size:18px;line-height:1;color:var(--mut);background:var(--bg);padding:0 4px}
+.task .tk{font-size:19px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:4px}
+.task .st{font-size:13px;color:var(--mut);display:block;line-height:1.6}
+.task .st i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:7px;vertical-align:1px}
+.task .st em{font-style:normal;font-weight:500;color:var(--ink)}
+.task .st em.late{color:var(--pink)}
+.task .st em.ok{color:var(--choc)}
+.task .go{margin-top:10px;font-size:12px;color:var(--mut);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--latte)}
+.task[aria-pressed=true] .tk{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--latte);text-decoration-thickness:1px}
+.hint{font-size:12px;color:var(--mut);margin:4px 0 40px}
+.empty{color:var(--mut);font-size:14px;padding:20px 0;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}
+.chev{font:18px/1 sans-serif;color:var(--mut)}
 .list{list-style:none;margin:0;padding:0}
-.list li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
 .list li:last-child{border-bottom:0}
-.list i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.list i{width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}
 .list .nm{flex:1}
 .list .sub{display:block;color:var(--mut);font-size:12px}
-.dd{white-space:nowrap;font-size:13px;font-weight:500}
+.dd{white-space:nowrap;font:500 15px Outfit,"Noto Sans KR",sans-serif}
 .late{color:var(--pink)}
 .warn{margin-top:12px;font-size:13px;color:var(--pink)}
 /* calendar */
@@ -107,28 +111,28 @@ button{cursor:pointer}
 .rtxt{font-size:20px;line-height:1.3}
 .rtxt small{display:block;font:14px "Noto Sans KR",sans-serif;color:var(--mut)}
 .rctl{margin-left:auto;display:flex;gap:8px}
-.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.t{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;border-radius:18px;border:0;background:var(--card);text-align:left;font-size:15px}
-.t i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.t{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;font-size:15px}
+.t i{width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}
 .t span{flex:1}
 .sw{width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;flex:none;transition:background .15s}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.2);transition:transform .15s}
 .t[aria-pressed=true] .sw{background:var(--c)}
 .t[aria-pressed=true] .sw::after{transform:translateX(18px)}
-.grp{font-size:13px;color:var(--mut);margin:20px 4px 8px}
-textarea{width:100%;min-height:110px;border:0;border-radius:18px;padding:14px 16px;background:var(--card);font-size:16px;resize:vertical;margin-top:8px}
+.grp{font-size:13px;color:var(--mut);margin:30px 0 10px}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:transparent;font-size:16px;resize:vertical;margin-top:8px}
 /* items */
-.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-bottom:12px}
-.row{display:grid;gap:8px;padding:14px;border-radius:18px;background:var(--card);border-top:5px solid var(--c)}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 36px;margin-bottom:16px}
+.row{display:grid;gap:8px;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
 .r1{display:grid;grid-template-columns:40px minmax(0,1fr) 56px;gap:8px}
 .r2{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);gap:8px}
 .lab{display:grid;gap:2px;font-size:12px;color:var(--mut)}
-.row input,.row select,.crow input{min-height:42px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);font-size:15px;width:100%}
+.row input,.row select,.crow input{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:transparent;font-size:15px;width:100%}
 .row input[type=color]{padding:3px;height:42px}
 .row input[type=number]{text-align:right}
 .row button,.crow button{min-height:42px;border:1px solid var(--line);border-radius:12px;background:transparent;font-size:13px}
 .add{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--wal);color:var(--van);font-size:14px}
-.crow{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;padding:12px;border-radius:18px;background:var(--card)}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
 .hd{font-size:13px;color:var(--mut);margin:0 0 14px}
 .file{display:inline-grid;place-items:center;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
@@ -147,11 +151,12 @@ textarea{width:100%;min-height:110px;border:0;border-radius:18px;padding:14px 16
 .mbrand{display:flex;align-items:center;gap:8px;font-size:17px}
 .mbrand img{width:30px;height:30px;border-radius:50%}
 .cats{width:100%;margin:0}
-.hello{grid-template-columns:minmax(0,1fr)}
-.bigday{display:none}
-.todo{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.task{min-height:132px;padding:16px 14px;border-radius:18px}
-.card{padding:18px;border-radius:20px}
+.ptitle{margin:0 0 24px}
+.todo{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.task{padding:18px 0 18px}
+.task::after{right:-6px}
+.task .tk{font-size:17px}
+.two{gap:36px}
 .mhead{gap:14px}
 .mnum{font-size:64px}
 .mctl{width:100%;margin:0}
@@ -193,15 +198,12 @@ textarea{width:100%;min-height:110px;border:0;border-radius:18px;padding:14px 16
 
     <section class="page" id="pg-home">
       <div id="sample"></div>
-      <div class="hello">
-        <div><h1 class="serif" id="hi"></h1><p id="hiSub"></p></div>
-        <div class="bigday num" id="hiNum"></div>
-      </div>
-      <h2 class="h serif">오늘 할 일<small>누르면 오늘 기록에 체크돼요</small></h2>
+      <header class="ptitle"><h1 class="serif">오늘 할 일</h1><p id="homeDate"></p></header>
       <div class="todo" id="todo"></div>
+      <p class="hint">항목을 누르면 오늘 기록에 완료로 체크돼요.</p>
       <div class="two">
-        <div class="card"><h2 class="h serif">다가오는 관리</h2><ul class="list" id="due"></ul></div>
-        <div class="card"><h2 class="h serif" id="hTitle">건강 기록</h2><ul class="list" id="health"></ul><div class="warn" id="hwarn"></div></div>
+        <div class="card"><h2 class="h serif">다가오는 관리<span class="chev">›</span></h2><ul class="list" id="due"></ul></div>
+        <div class="card"><h2 class="h serif"><span id="hTitle">건강 기록</span><span class="chev">›</span></h2><ul class="list" id="health"></ul><div class="warn" id="hwarn"></div></div>
       </div>
     </section>
 
@@ -414,9 +416,7 @@ function render(){
   renderHome();renderCal();renderDay();renderSettings();
 }
 function renderHome(){
-  $('hi').textContent=`안녕, ${curCat().name}`;
-  $('hiSub').textContent=`${longDate(TODAY)} · 오늘의 돌봄`;
-  $('hiNum').textContent=pad(TODAY.getDate());
+  $('homeDate').textContent=`${TODAY.getFullYear()}년 ${longDate(TODAY)} · ${curCat().name}`;
   const te=entry(TK,false);
   const cards=S.types.filter(t=>t.kind!=='health'&&t.every>0).map(t=>{
     const n=nextDue(t),done=!!(te&&te.d.includes(t.id));
@@ -425,7 +425,7 @@ function renderHome(){
   }).filter(x=>x.due||x.done);
   $('todo').innerHTML=cards.length?cards.map(({t,n,done})=>{
     const [txt,cls]=dueText(n);
-    return `<button class="task" data-quick="${esc(t.id)}" style="--c:${esc(t.color)}" aria-pressed="${done}"><b>${esc(t.name)}</b><span class="st ${done?'':cls}">${done?'오늘 완료했어요':txt} · ${+t.every}일마다</span><span class="go">${done?'✓ 완료':'완료하기'}</span></button>`;
+    return `<button class="task" data-quick="${esc(t.id)}" style="--c:${esc(t.color)}" aria-pressed="${done}"><b class="tk">${esc(t.name)}</b><span class="st"><i></i><em class="${done?'ok':cls}">${done?'오늘 완료':txt==='기록 없음'?'아직 기록 없음':txt}</em> · ${+t.every}일마다</span><span class="go">${done?'누르면 취소':'눌러서 완료'}</span></button>`;
   }).join(''):'<div class="empty">오늘 챙길 관리가 없어요. 아래에서 다음 일정을 확인하세요.</div>';
   renderDue();renderHealth();
 }
@@ -561,7 +561,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05e';
+const APP_VERSION='2026-12-05g';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
