@@ -21,7 +21,7 @@
    COLOUR palette: milk chocolate #6B4632 (nav, chosen), latte #C9A98A (lines, accents), vanilla cream #F3E9DA (ground)
    TYPE Cormorant Garamond for numerals, Noto Serif KR for titles, Noto Sans KR for text
    LAYOUT laptop: brown side drawer + one page; phone: page above a bottom tab bar */
-:root{color-scheme:light dark;--choc:#6B4632;--latte:#C9A98A;--van:#F3E9DA;--bg:light-dark(var(--van),#1c1511);--card:light-dark(#fffaf3,#2a201a);--ink:light-dark(#3d2a1f,#f3e9da);--mut:light-dark(#8a6f5c,#bfa58d);--line:light-dark(#e6d5c0,#43342a);--wal:var(--choc);--gold:var(--latte);--sun:light-dark(#a54b3c,#e39a88);--sat:light-dark(#4f6585,#9fb4d6);--pink:#b5485e}
+:root{color-scheme:light dark;--choc:#6B4632;--latte:#C9A98A;--van:#F3E9DA;--bg:light-dark(var(--van),#1c1511);--card:light-dark(#fffaf3,#2a201a);--ink:light-dark(#3d2a1f,#f3e9da);--mut:light-dark(#8a6f5c,#bfa58d);--line:light-dark(#e6d5c0,#43342a);--wal:var(--choc);--gold:var(--latte);--sun:light-dark(#a54b3c,#e39a88);--sat:light-dark(#4f6585,#9fb4d6);--pink:light-dark(#a5533f,#e09a84)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -271,14 +271,19 @@ const TODAY=new Date();TODAY.setHours(0,0,0,0);
 const TK=key(TODAY);
 
 const DEF_TYPES=[
- {id:'sand',name:'모래 교체 · 화장실 청소',s:'모래',color:'#c08a2e',every:7,kind:'care'},
- {id:'brush',name:'털 빗기기',s:'털',color:'#8a6cd6',every:3,kind:'care'},
- {id:'teeth',name:'양치',s:'양치',color:'#2a8fd6',every:2,kind:'care'},
- {id:'desic',name:'자동급식기 제습제 교체',s:'제습',color:'#1f9e94',every:30,kind:'care'},
- {id:'check',name:'건강검진',s:'검진',color:'#f08a24',every:365,kind:'care'},
- {id:'neuter',name:'중성화',s:'중성화',color:'#6b7280',every:0,kind:'care'},
- {id:'vomit',name:'토한 날',s:'토함',color:'#e8507a',every:0,kind:'health'},
- {id:'diar',name:'설사한 날',s:'설사',color:'#8b5a2b',every:0,kind:'health'}];
+ {id:'sand',name:'모래 교체 · 화장실 청소',s:'모래',color:'#A8825F',every:7,kind:'care'},
+ {id:'brush',name:'털 빗기기',s:'털',color:'#8E6E8A',every:3,kind:'care'},
+ {id:'teeth',name:'양치',s:'양치',color:'#6F8A99',every:2,kind:'care'},
+ {id:'desic',name:'자동급식기 제습제 교체',s:'제습',color:'#7C8C6E',every:30,kind:'care'},
+ {id:'check',name:'건강검진',s:'검진',color:'#B9895C',every:365,kind:'care'},
+ {id:'neuter',name:'중성화',s:'중성화',color:'#8A7B70',every:0,kind:'care'},
+ {id:'vomit',name:'토한 날',s:'토함',color:'#B5677A',every:0,kind:'health'},
+ {id:'diar',name:'설사한 날',s:'설사',color:'#6B4632',every:0,kind:'health'}];
+
+const OLD_COLORS={'sand':'#c08a2e','brush':'#8a6cd6','teeth':'#2a8fd6','desic':'#1f9e94','check':'#f08a24','neuter':'#6b7280','vomit':'#e8507a','diar':'#8b5a2b'};
+const NEW_COLORS=Object.fromEntries(DEF_TYPES.map(t=>[t.id,t.color]));
+// 예전 기본 색을 그대로 쓰는 항목만 새 팔레트 색으로 바꿈 (직접 고른 색은 유지)
+function migrateColors(){let ch=false;for(const t of S.types){const o=OLD_COLORS[t.id];if(o&&String(t.color).toLowerCase()===o){t.color=NEW_COLORS[t.id];ch=true}}if(ch)save('settings')}
 
 let S=null;   // settings: {cats,types,cur,sampleDone}
 let M={};     // months: {"2026-12": {"cat|2026-12-04": {d:[],m:"",x:1}}}
@@ -401,6 +406,7 @@ window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!==page)go(lo
 // ---------- render ----------
 function render(){
   if(!S)return;
+  migrateColors();
   $('cats').innerHTML=S.cats.map(c=>`<button class="cat" data-cat="${esc(c.id)}" aria-pressed="${c.id===S.cur}">${esc(c.name)}</button>`).join('');
   const hasSample=!S.sampleDone&&Object.values(M).some(mo=>Object.values(mo).some(e=>e.x));
   $('sample').innerHTML=hasSample?`<div class="sample">처음 보여드리는 예시 기록이 들어 있어요. 직접 누른 기록은 그대로 남아요.<button class="ghost" id="clr">예시 지우기</button></div>`:'';
@@ -511,7 +517,7 @@ document.addEventListener('click',ev=>{
     for(const mo in M)for(const id in M[mo]){const e=M[mo][id];if(e.x){delete M[mo][id];save(mo)}}
     S.sampleDone=true;save('settings');render();
   }
-  else if(b.id==='addType'){const id=uid();S.types.push({id,name:'새 항목',s:'새',color:'#8a6a55',every:0,kind:'care'});save('settings');b.blur();render();setTimeout(()=>{const n=$('n-'+id);if(n){n.focus();n.select()}},0)}
+  else if(b.id==='addType'){const id=uid();S.types.push({id,name:'새 항목',s:'새',color:'#A8825F',every:0,kind:'care'});save('settings');b.blur();render();setTimeout(()=>{const n=$('n-'+id);if(n){n.focus();n.select()}},0)}
   else if(b.id==='addCat'){const id=uid();S.cats.push({id,name:'새 고양이'});S.cur=id;save('settings');b.blur();render();setTimeout(()=>{const n=$('cn-'+id);if(n){n.focus();n.select()}},0)}
   else if(b.dataset.del||b.dataset.cdel){
     if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='정말?';setTimeout(()=>{if(b.isConnected){b.dataset.armed='';b.textContent='삭제'}},3000);return}
@@ -555,7 +561,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05c';
+const APP_VERSION='2026-12-05d';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
