@@ -232,7 +232,7 @@ body::after{width:200px;height:390px}
     </div>
     <div id="sample"></div>
     <main class="sheet calsheet">
-      <header class="sh"><div><h1 class="disp" id="mTitle"></h1><p id="mSub"></p></div>
+      <header class="sh"><div><h1 class="disp" id="mTitle"></h1></div>
         <div class="ctl">
           <button class="ib" id="prev" aria-label="이전 달">‹</button>
           <button class="ib" id="next" aria-label="다음 달">›</button>
@@ -451,8 +451,6 @@ function renderCal(){
   const {y,m}=view;
   $('mTitle').innerHTML=`<span class="mn">${m+1}</span><span class="my"><i aria-hidden="true"></i>${y}</span>`;
   $('mTitle').setAttribute('aria-label',`${y}년 ${m+1}월`);
-  const cc=curCat(),info=[cc.name,cc.breed,ageText(cc.birth)].filter(Boolean).join(' · ');
-  $('mSub').textContent=`( ${info} )`;
   const first=new Date(y,m,1),start=addD(first,-first.getDay());
   const last=new Date(y,m+1,0),cells=Math.ceil((first.getDay()+last.getDate())/7)*7;
   const showDue=S.showDue!==false;
@@ -572,7 +570,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05x';
+const APP_VERSION='2026-12-05y';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
