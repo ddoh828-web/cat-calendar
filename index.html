@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F3E9DA">
+<meta name="theme-color" content="#EFE8E1">
 <meta name="apple-mobile-web-app-title" content="고양이 캘린더">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,12 +21,12 @@
    COLOUR palette: milk chocolate #6B4632 (nav, chosen), latte #C9A98A (lines, accents), vanilla cream #F3E9DA (ground)
    TYPE Outfit (light, lining figures) for numerals, Noto Serif KR for titles, Noto Sans KR for text
    LAYOUT laptop: brown side drawer + one page; phone: page above a bottom tab bar */
-:root{color-scheme:light dark;--choc:#6B4632;--latte:#C9A98A;--van:#F3E9DA;--bg:light-dark(var(--van),#1c1511);--card:light-dark(#fffaf3,#2a201a);--ink:light-dark(#3d2a1f,#f3e9da);--mut:light-dark(#8a6f5c,#bfa58d);--line:light-dark(#e6d5c0,#43342a);--wal:var(--choc);--gold:var(--latte);--sun:light-dark(#a54b3c,#e39a88);--sat:light-dark(#4f6585,#9fb4d6);--pink:light-dark(#a5533f,#e09a84);--sheet:light-dark(rgb(251 245 236/.72),rgb(40 30 24/.78));--rim:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.08))}
+:root{color-scheme:light dark;--choc:light-dark(#5F6B7A,#8593a2);--latte:#B9958F;--van:#EFE8E1;--bg:light-dark(var(--van),#1b1c21);--card:light-dark(#fbf8f5,#26272e);--ink:light-dark(#3f4352,#ece7e1);--mut:light-dark(#7e808c,#a7a8b3);--line:light-dark(#ddd5ce,#3a3b44);--wal:#5F6B7A;--gold:var(--latte);--sun:light-dark(#a0504a,#e39a8f);--sat:light-dark(#4f6585,#9fb4d6);--pink:light-dark(#9a4a44,#e2a29a);--sheet:light-dark(rgb(247 243 239/.6),rgb(34 35 42/.8));--rim:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.08));--g1:light-dark(#f4e2cf,#2c2a2e);--g2:light-dark(#b4c0cc,#2a3340);--g3:light-dark(#f0cfb2,#3a3030);--g4:light-dark(#c4a19c,#3b2c30)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:radial-gradient(60% 45% at 8% 6%,color-mix(in srgb,var(--latte) 70%,transparent),transparent 70%),radial-gradient(55% 50% at 100% 55%,color-mix(in srgb,var(--latte) 55%,transparent),transparent 70%),radial-gradient(50% 40% at 20% 100%,color-mix(in srgb,var(--choc) 22%,transparent),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{background:radial-gradient(55% 40% at 10% 4%,var(--g1),transparent 70%),radial-gradient(50% 55% at 100% 35%,var(--g2),transparent 70%),radial-gradient(45% 40% at 0% 70%,var(--g3),transparent 70%),radial-gradient(55% 45% at 95% 100%,var(--g4),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -35,11 +35,11 @@ button{cursor:pointer}
 .app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
 /* side drawer / tab bar */
 .tabs{position:sticky;top:0;height:100vh;background:var(--wal);color:var(--van);padding:28px 16px;display:flex;flex-direction:column;gap:6px;border-radius:0 28px 28px 0}
-.brand{display:flex;align-items:center;gap:10px;padding:0 10px 22px;margin-bottom:10px;border-bottom:1px solid rgb(201 169 138/.4);font-size:18px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 22px;margin-bottom:10px;border-bottom:1px solid rgb(239 232 225/.25);font-size:18px}
 .brand img{width:38px;height:38px;border-radius:50%;border:2px solid rgb(255 255 255/.7)}
-.tab{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border:0;border-radius:14px;background:transparent;color:rgb(243 233 218/.78);font-size:15px;text-align:left}
+.tab{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border:0;border-radius:14px;background:transparent;color:rgb(239 232 225/.8);font-size:15px;text-align:left}
 .tab svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.tab[aria-current=page]{background:rgb(201 169 138/.3);color:var(--van);font-weight:500}
+.tab[aria-current=page]{background:rgb(255 255 255/.16);color:var(--van);font-weight:500}
 .status{margin-top:auto;padding:0 12px;font-size:12px;color:rgb(255 255 255/.7)}
 /* content */
 .wrap{padding:28px clamp(16px,4vw,48px) 48px;max-width:1040px;width:100%}
@@ -49,7 +49,7 @@ button{cursor:pointer}
 .cat{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--latte);background:var(--card);font-size:14px}
 .cat[aria-pressed=true]{background:var(--wal);border-color:var(--wal);color:var(--van)}
 /* sheet + timeline (schedule card look) */
-.sheet{padding:34px clamp(18px,4vw,44px) 30px;border-radius:36px;background:var(--sheet);border:1px solid var(--rim);box-shadow:0 18px 50px rgb(80 50 30/.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.sheet{padding:34px clamp(18px,4vw,44px) 30px;border-radius:36px;background:var(--sheet);border:1px solid var(--rim);box-shadow:0 18px 50px rgb(60 65 80/.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .sh{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 18px;margin:0 0 28px}
 .sh>div:first-child{flex:1 1 auto}
 .disp{font:400 clamp(36px,4.8vw,52px)/1.05 "Playfair Display","Noto Serif KR",serif;font-variant-numeric:lining-nums;margin:0;letter-spacing:-.01em}
@@ -64,18 +64,18 @@ button{cursor:pointer}
 .gl small{display:block;font-size:11px;font-weight:400;letter-spacing:0;color:var(--mut)}
 .gl::after{content:"";position:absolute;right:-16px;top:23px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
 .box{border-radius:26px;padding:8px 22px;background:var(--bx);color:var(--bxi,var(--ink))}
-.b1{--bx:var(--choc);--bxi:var(--van)}
-.b2{--bx:light-dark(#dcc4a8,#5a4330)}
-.b3{--bx:light-dark(rgb(255 251 245/.8),rgb(62 47 37/.85))}
-.b4{--bx:light-dark(#e8dacb,#4a382c)}
-.b5{--bx:light-dark(#d9b6aa,#5b3d36)}
+.b1{--bx:light-dark(#95a2ae,#46515e)}
+.b2{--bx:light-dark(#ebe0c6,#4d4738)}
+.b3{--bx:light-dark(rgb(250 246 242/.85),rgb(52 52 60/.85))}
+.b4{--bx:light-dark(#cec5c3,#46424a)}
+.b5{--bx:light-dark(#c09d97,#5a4044)}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 14px;width:100%;padding:13px 0;border:0;border-radius:0;background:none;color:inherit;text-align:left}
 .it+.it{border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}
 .it b{font-size:16px;font-weight:700;line-height:1.4}
 .it b i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:9px;vertical-align:2px;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 35%,transparent)}
 .it small{font:300 13px Outfit,"Noto Sans KR",sans-serif;letter-spacing:.02em;opacity:.8}
 .it .tag{grid-column:2;grid-row:1/span 2;font:500 14px Outfit,"Noto Sans KR",sans-serif;white-space:nowrap}
-.b1 .late{color:#f2c1a6}
+.b1 .late,.b5 .late{color:light-dark(#7c2f2a,#f2c1b8)}
 button.it:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .it[aria-pressed=true] b{text-decoration:line-through;opacity:.6}
 .hint{font-size:12px;color:var(--mut);margin:18px 0 0 calc(var(--lw,64px) + 26px)}
@@ -557,7 +557,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05h';
+const APP_VERSION='2026-12-05i';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
