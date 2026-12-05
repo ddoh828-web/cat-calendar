@@ -143,6 +143,11 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 .crow .c2{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
 .crow select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:light-dark(rgb(255 255 255/.6),transparent);font-size:15px;width:100%}
 .crow .age{grid-column:1/-1;font-size:12px;color:var(--mut)}
+.crow .lab{min-width:0}
+.crow input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;width:100%;height:42px;line-height:40px;text-align:left}
+.crow input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+.crow input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
+.crow select{-webkit-appearance:none;appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin:12px 0;border-radius:999px;background:light-dark(rgb(255 255 255/.55),rgb(255 255 255/.06))}
 .seg button{min-height:42px;border:0;border-radius:999px;background:transparent;font-size:14px;color:var(--mut)}
 .seg button[aria-pressed=true]{background:var(--wal);color:var(--van);font-weight:500}
@@ -185,6 +190,7 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 .tg{grid-template-columns:minmax(0,1fr)}
 .set{grid-template-columns:minmax(0,1fr)}
 .row input,.row select,.crow input,.crow select{font-size:16px}
+.crow .c2{grid-template-columns:minmax(0,1fr);gap:10px}
 }
 @media(prefers-reduced-motion:reduce){.sw,.sw::after{transition:none}}
 </style>
@@ -535,7 +541,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05p';
+const APP_VERSION='2026-12-05q';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
