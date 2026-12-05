@@ -21,7 +21,7 @@
    COLOUR palette: milk chocolate #6B4632 (nav, chosen), latte #C9A98A (lines, accents), vanilla cream #F3E9DA (ground)
    TYPE Outfit (light, lining figures) for numerals, Noto Serif KR for titles, Noto Sans KR for text
    LAYOUT laptop: brown side drawer + one page; phone: page above a bottom tab bar */
-:root{color-scheme:light dark;--choc:light-dark(#5F6B7A,#8593a2);--latte:#B9958F;--van:#EFE8E1;--bg:light-dark(var(--van),#1b1c21);--card:light-dark(#fbf8f5,#26272e);--ink:light-dark(#3f4352,#ece7e1);--mut:light-dark(#7e808c,#a7a8b3);--line:light-dark(#ddd5ce,#3a3b44);--wal:#5F6B7A;--gold:var(--latte);--sun:light-dark(#a0504a,#e39a8f);--sat:light-dark(#4f6585,#9fb4d6);--pink:light-dark(#9a4a44,#e2a29a);--sheet:light-dark(rgb(247 243 239/.6),rgb(34 35 42/.8));--rim:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.08));--g1:light-dark(#f4e2cf,#2c2a2e);--g2:light-dark(#b4c0cc,#2a3340);--g3:light-dark(#f0cfb2,#3a3030);--g4:light-dark(#c4a19c,#3b2c30)}
+:root{color-scheme:light dark;--choc:light-dark(#6e5d5b,#b39c98);--latte:#B9958F;--van:#EFE8E1;--bg:light-dark(var(--van),#1f1b1b);--card:light-dark(#fbf8f5,#2a2525);--ink:light-dark(#463d3c,#efe8e1);--mut:light-dark(#857977,#b3a7a4);--line:light-dark(#ddd3cc,#413938);--wal:#6e5d5b;--gold:var(--latte);--sun:light-dark(#a0504a,#e39a8f);--sat:light-dark(#8a6876,#c9a6b3);--pink:light-dark(#9a4a44,#e2a29a);--sheet:light-dark(rgb(247 243 239/.6),rgb(40 35 35/.8));--rim:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.08));--g1:light-dark(#f4e2cf,#2e2a28);--g2:light-dark(#dcc9c4,#352c2d);--g3:light-dark(#f0cfb2,#3a3030);--g4:light-dark(#c4a19c,#3b2c30)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -49,7 +49,8 @@ button{cursor:pointer}
 .cat{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--latte);background:var(--card);font-size:14px}
 .cat[aria-pressed=true]{background:var(--wal);border-color:var(--wal);color:var(--van)}
 /* sheet + timeline (schedule card look) */
-.sheet{padding:34px clamp(18px,4vw,44px) 30px;border-radius:36px;background:var(--sheet);border:1px solid var(--rim);box-shadow:0 18px 50px rgb(60 65 80/.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.page{scroll-margin-top:16px;margin-bottom:28px}
+.sheet{padding:34px clamp(18px,4vw,44px) 30px;border-radius:36px;background:var(--sheet);border:1px solid var(--rim);box-shadow:0 18px 50px rgb(80 60 58/.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .sh{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 18px;margin:0 0 28px}
 .sh>div:first-child{flex:1 1 auto}
 .disp{font:400 clamp(36px,4.8vw,52px)/1.05 "Playfair Display","Noto Serif KR",serif;font-variant-numeric:lining-nums;margin:0;letter-spacing:-.01em}
@@ -64,11 +65,11 @@ button{cursor:pointer}
 .gl small{display:block;font-size:11px;font-weight:400;letter-spacing:0;color:var(--mut)}
 .gl::after{content:"";position:absolute;right:-16px;top:23px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
 .box{border-radius:26px;padding:8px 22px;background:var(--bx);color:var(--bxi,var(--ink))}
-.b1{--bx:light-dark(#95a2ae,#46515e)}
+.b1{--bx:light-dark(#c09d97,#5a4044)}
 .b2{--bx:light-dark(#ebe0c6,#4d4738)}
-.b3{--bx:light-dark(rgb(250 246 242/.85),rgb(52 52 60/.85))}
-.b4{--bx:light-dark(#cec5c3,#46424a)}
-.b5{--bx:light-dark(#c09d97,#5a4044)}
+.b3{--bx:light-dark(rgb(250 246 242/.85),rgb(56 50 50/.85))}
+.b4{--bx:light-dark(#e2d4c6,#463c34)}
+.b5{--bx:light-dark(#b3a5a1,#4a4040)}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 14px;width:100%;padding:13px 0;border:0;border-radius:0;background:none;color:inherit;text-align:left}
 .it+.it{border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}
 .it b{font-size:16px;font-weight:700;line-height:1.4}
@@ -202,7 +203,7 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
       </article>
     </section>
 
-    <section class="page" id="pg-calendar" hidden>
+    <section class="page" id="pg-calendar">
       <article class="sheet calsheet">
         <header class="sh"><div><h1 class="disp" id="mTitle"></h1><p id="mSub"></p></div>
           <div class="ctl">
@@ -216,7 +217,7 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
       </article>
     </section>
 
-    <section class="page" id="pg-record" hidden>
+    <section class="page" id="pg-record">
       <article class="sheet">
         <header class="sh"><div><h1 class="disp">Daily <i>Record</i></h1><p id="rSub"></p></div>
           <div class="ctl">
@@ -232,7 +233,7 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
       </article>
     </section>
 
-    <section class="page" id="pg-items" hidden>
+    <section class="page" id="pg-items">
       <article class="sheet">
         <header class="sh"><div><h1 class="disp">Care <i>Items</i></h1><p>( <span id="status2"></span> )</p></div></header>
         <div class="tl stack">
@@ -274,17 +275,17 @@ const TK=key(TODAY);
 const DEF_TYPES=[
  {id:'sand',name:'모래 교체 · 화장실 청소',s:'모래',color:'#A8825F',every:7,kind:'care'},
  {id:'brush',name:'털 빗기기',s:'털',color:'#8E6E8A',every:3,kind:'care'},
- {id:'teeth',name:'양치',s:'양치',color:'#6F8A99',every:2,kind:'care'},
+ {id:'teeth',name:'양치',s:'양치',color:'#C2A57A',every:2,kind:'care'},
  {id:'desic',name:'자동급식기 제습제 교체',s:'제습',color:'#7C8C6E',every:30,kind:'care'},
  {id:'check',name:'건강검진',s:'검진',color:'#B9895C',every:365,kind:'care'},
  {id:'neuter',name:'중성화',s:'중성화',color:'#8A7B70',every:0,kind:'care'},
  {id:'vomit',name:'토한 날',s:'토함',color:'#B5677A',every:0,kind:'health'},
  {id:'diar',name:'설사한 날',s:'설사',color:'#6B4632',every:0,kind:'health'}];
 
-const OLD_COLORS={'sand':'#c08a2e','brush':'#8a6cd6','teeth':'#2a8fd6','desic':'#1f9e94','check':'#f08a24','neuter':'#6b7280','vomit':'#e8507a','diar':'#8b5a2b'};
+const OLD_COLORS={'sand':'#c08a2e','brush':'#8a6cd6','teeth':['#2a8fd6','#6f8a99'],'desic':'#1f9e94','check':'#f08a24','neuter':'#6b7280','vomit':'#e8507a','diar':'#8b5a2b'};
 const NEW_COLORS=Object.fromEntries(DEF_TYPES.map(t=>[t.id,t.color]));
 // 예전 기본 색을 그대로 쓰는 항목만 새 팔레트 색으로 바꿈 (직접 고른 색은 유지)
-function migrateColors(){let ch=false;for(const t of S.types){const o=OLD_COLORS[t.id];if(o&&String(t.color).toLowerCase()===o){t.color=NEW_COLORS[t.id];ch=true}}if(ch)save('settings')}
+function migrateColors(){let ch=false;for(const t of S.types){const o=[].concat(OLD_COLORS[t.id]||[]);if(o.includes(String(t.color).toLowerCase())){t.color=NEW_COLORS[t.id];ch=true}}if(ch)save('settings')}
 
 let S=null;   // settings: {cats,types,cur,sampleDone}
 let M={};     // months: {"2026-12": {"cat|2026-12-04": {d:[],m:"",x:1}}}
@@ -394,15 +395,26 @@ const longDate=d=>`${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요�
 
 // ---------- pages ----------
 const PAGES=['home','calendar','record','items'];
-function go(p){
-  if(!PAGES.includes(p))p='home';
+function mark(p){
   page=p;
-  for(const s of document.querySelectorAll('.page'))s.hidden=s.id!=='pg-'+p;
   for(const b of document.querySelectorAll('.tab')){if(b.dataset.go===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
-  if(location.hash.slice(1)!==p)location.hash=p;
-  window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!==page)go(location.hash.slice(1))});
+function go(p,instant){
+  if(!PAGES.includes(p))p='home';
+  mark(p);
+  if(location.hash.slice(1)!==p)history.replaceState(null,'','#'+p);
+  if(p==='home')window.scrollTo({top:0,behavior:instant?'auto':'smooth'});
+  else $('pg-'+p).scrollIntoView({behavior:instant?'auto':'smooth',block:'start'});
+}
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+// 스크롤 위치에 맞춰 아래 탭 표시
+const spy=()=>{
+  let cur='home';
+  for(const p of PAGES){const r=$('pg-'+p).getBoundingClientRect();if(r.top<=innerHeight*.35)cur=p}
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=PAGES[PAGES.length-1];
+  if(cur!==page){mark(cur);history.replaceState(null,'','#'+cur)}
+};
+addEventListener('scroll',()=>requestAnimationFrame(spy),{passive:true});
 
 // ---------- render ----------
 function render(){
@@ -413,6 +425,7 @@ function render(){
   $('sample').innerHTML=hasSample?`<div class="sample">처음 보여드리는 예시 기록이 들어 있어요. 직접 누른 기록은 그대로 남아요.<button class="ghost" id="clr">예시 지우기</button></div>`:'';
   $('backup').hidden=mode!=='local';
   renderHome();renderCal();renderDay();renderSettings();
+  if(!render.done){render.done=1;const h=location.hash.slice(1);if(h&&h!=='home')requestAnimationFrame(()=>go(h,true))}
 }
 function renderHome(){
   $('homeDate').textContent=`( ${curCat().name} | ${longDate(TODAY)} )`;
@@ -557,7 +570,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05i';
+const APP_VERSION='2026-12-05j';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
@@ -570,7 +583,7 @@ $('updBtn').addEventListener('click',()=>location.reload());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 setTimeout(checkUpdate,1500);
 
-go(location.hash.slice(1));
+mark('home');
 boot();
 }
 </script>
