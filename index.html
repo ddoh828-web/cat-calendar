@@ -159,13 +159,13 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 .row .swb{width:42px;height:42px;padding:0;border-radius:12px;background:var(--c);border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
 .row .swb[aria-expanded=true]{box-shadow:0 0 0 2px var(--choc)}
 .pick{display:grid;gap:12px;padding:14px;border-radius:16px;background:light-dark(rgb(255 255 255/.55),rgb(0 0 0/.18))}
-.pre{display:flex;flex-wrap:wrap;gap:8px}
+.pre{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;justify-items:center}
 .pf{display:flex;align-items:center;gap:8px;padding-top:4px}
 .pv{width:30px;height:30px;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
 .pvt{flex:1;font-size:12px;color:var(--mut)}
 .row .pf button{min-height:38px;padding:0 16px;border-radius:999px}
 .row .pf .ok{background:var(--wal);color:var(--van);border-color:var(--wal)}
-.row .pc{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.row .pc{width:100%;max-width:30px;height:auto;aspect-ratio:1;min-height:0;padding:0;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line)}
 .row .pc[aria-pressed=true]{box-shadow:0 0 0 2px var(--choc)}
 .sl{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;font-size:12px;color:var(--mut)}
 .row .sl input{-webkit-appearance:none;appearance:none;min-height:0;height:22px;padding:0;border:0;border-radius:999px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
@@ -509,12 +509,12 @@ function renderDay(){
   $('toggles').innerHTML=S.types.length?`<div class="g"><div class="gl">관리 항목</div><div class="box b2"><div class="tg">${S.types.map(row).join('')}</div></div></div>`:'';
   if(document.activeElement!==$('memo'))$('memo').value=e?e.m:'';
 }
-const PRESETS=['#b9958f','#c98f7f','#d6a77a','#c9b37a','#9aa57f','#7f9a8c','#8a6876','#a58aa8','#8e7d74','#6e5d5b'];
+const PRESETS=[['#e07070','빨강'],['#ec9a5b','주황'],['#e8c25a','노랑'],['#a8c46a','연두'],['#6daa7c','초록'],['#6cb3cc','하늘'],['#6f8dd4','파랑'],['#7c74c2','남색'],['#a57cc4','보라'],['#e08aae','분홍']];
 let openPick=null,draft=null;
 const hex2hsl=x=>{let r=parseInt(x.slice(1,3),16)/255,g=parseInt(x.slice(3,5),16)/255,b=parseInt(x.slice(5,7),16)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=Math.round(h*60);if(h<0)h+=360}return[h,Math.round(s*100),Math.round(l*100)]};
 const hsl2hex=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1)))).toString(16).padStart(2,'0');return'#'+f(0)+f(8)+f(4)};
 const pickVars=([h,s,l])=>`--h:${h};--s:${s}%;--l:${l}%`;
-function pickHTML(t){const cur=draft||t.color,v=hex2hsl(cur);return `<div class="pick" style="${pickVars(v)}"><div class="pre">${PRESETS.map(c=>`<button class="pc" data-pc="${c}" style="background:${c}" aria-pressed="${c===cur.toLowerCase()}" aria-label="이 색으로"></button>`).join('')}</div>
+function pickHTML(t){const cur=draft||t.color,v=hex2hsl(cur);return `<div class="pick" style="${pickVars(v)}"><div class="pre">${PRESETS.map(([c,n])=>`<button class="pc" data-pc="${c}" style="background:${c}" aria-pressed="${c===cur.toLowerCase()}" aria-label="${n}" title="${n}"></button>`).join('')}</div>
     <label class="sl">색상<input type="range" data-hsl="h" min="0" max="359" value="${v[0]}"></label>
     <label class="sl">채도<input type="range" data-hsl="s" min="0" max="100" value="${v[1]}"></label>
     <label class="sl">밝기<input type="range" data-hsl="l" min="15" max="85" value="${v[2]}"></label>
@@ -618,7 +618,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-06l';
+const APP_VERSION='2026-12-06m';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
