@@ -13,13 +13,13 @@
 <title>고양이 캘린더</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, calm and refined, like a salon's printed booking calendar
    IDEA a warm-greige home app: a drawer of pages (홈·달력·기록·설정), one job per page
    PICTURE the month itself: a large serif numeral beside the year, white tiles set on greige
    COLOUR palette: milk chocolate #6B4632 (nav, chosen), latte #C9A98A (lines, accents), vanilla cream #F3E9DA (ground)
-   TYPE Cormorant Garamond for numerals, Noto Serif KR for titles, Noto Sans KR for text
+   TYPE Outfit (light, lining figures) for numerals, Noto Serif KR for titles, Noto Sans KR for text
    LAYOUT laptop: brown side drawer + one page; phone: page above a bottom tab bar */
 :root{color-scheme:light dark;--choc:#6B4632;--latte:#C9A98A;--van:#F3E9DA;--bg:light-dark(var(--van),#1c1511);--card:light-dark(#fffaf3,#2a201a);--ink:light-dark(#3d2a1f,#f3e9da);--mut:light-dark(#8a6f5c,#bfa58d);--line:light-dark(#e6d5c0,#43342a);--wal:var(--choc);--gold:var(--latte);--sun:light-dark(#a54b3c,#e39a88);--sat:light-dark(#4f6585,#9fb4d6);--pink:light-dark(#a5533f,#e09a84)}
 :root[data-theme=light]{color-scheme:light}
@@ -31,7 +31,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .serif{font-family:"Noto Serif KR",serif;font-weight:500;letter-spacing:-.01em}
-.num{font-family:"Cormorant Garamond","Noto Serif KR",serif;font-weight:500}
+.num{font-family:Outfit,"Noto Sans KR",sans-serif;font-weight:300;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
 .app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
 /* side drawer / tab bar */
 .tabs{position:sticky;top:0;height:100vh;background:var(--wal);color:var(--van);padding:28px 16px;display:flex;flex-direction:column;gap:6px;border-radius:0 28px 28px 0}
@@ -57,7 +57,7 @@ button{cursor:pointer}
 .hello{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;margin-bottom:22px}
 .hello h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0}
 .hello p{margin:6px 0 0;color:var(--mut)}
-.bigday{font-size:clamp(56px,8vw,84px);line-height:.85;color:var(--ink)}
+.bigday{font-size:clamp(56px,8vw,84px);line-height:.85;color:var(--ink);font-weight:200}
 .todo{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin-bottom:20px}
 .task{position:relative;display:flex;flex-direction:column;gap:6px;min-height:150px;padding:18px;border-radius:22px;background:var(--card);border:0;text-align:left;overflow:hidden}
 .task::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--c)}
@@ -79,9 +79,9 @@ button{cursor:pointer}
 .warn{margin-top:12px;font-size:13px;color:var(--pink)}
 /* calendar */
 .mhead{display:flex;align-items:center;gap:22px;margin-bottom:18px;flex-wrap:wrap}
-.mnum{font-size:clamp(72px,10vw,112px);line-height:.8}
+.mnum{font-size:clamp(72px,10vw,112px);line-height:.8;font-weight:200;letter-spacing:-.04em}
 .mbar{width:1px;align-self:stretch;background:var(--ink);opacity:.5}
-.myr{font-size:clamp(26px,3vw,34px);line-height:1.05}
+.myr{font-size:clamp(22px,2.6vw,28px);line-height:1.15;font-weight:300;letter-spacing:.02em}
 .mctl{margin-left:auto;display:flex;gap:8px}
 .ib{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
 .ib.txt{border-radius:999px;padding:0 16px;font-size:14px}
@@ -90,7 +90,7 @@ button{cursor:pointer}
 .wd.su{color:var(--sun)}.wd.sa{color:var(--sat)}
 .day{min-height:104px;border:1.5px solid transparent;border-radius:12px;background:var(--card);padding:8px 7px;text-align:left;display:flex;flex-direction:column;gap:4px;align-items:stretch}
 .day.out{opacity:.38}
-.day .n{font-size:20px;line-height:28px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;margin:-2px 0 0 -3px}
+.day .n{font-size:17px;font-weight:400;line-height:28px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;margin:-2px 0 0 -3px}
 .day.su .n{color:var(--sun)}.day.sa .n{color:var(--sat)}
 .day.today .n{border:1px solid var(--ink)}
 .day[aria-pressed=true]{border-color:var(--choc);box-shadow:inset 0 0 0 1px var(--latte)}
@@ -103,7 +103,7 @@ button{cursor:pointer}
 .legend i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 /* record */
 .rhead{display:flex;align-items:center;gap:18px;margin-bottom:20px}
-.rnum{font-size:clamp(64px,9vw,96px);line-height:.8}
+.rnum{font-size:clamp(64px,9vw,96px);line-height:.8;font-weight:200;letter-spacing:-.04em}
 .rtxt{font-size:20px;line-height:1.3}
 .rtxt small{display:block;font:14px "Noto Sans KR",sans-serif;color:var(--mut)}
 .rctl{margin-left:auto;display:flex;gap:8px}
@@ -159,7 +159,7 @@ textarea{width:100%;min-height:110px;border:0;border-radius:18px;padding:14px 16
 .grid{gap:3px}
 .wd{font-size:12px}
 .day{min-height:66px;padding:4px 3px;border-radius:8px;gap:2px}
-.day .n{font-size:16px;width:24px;height:24px;line-height:24px;margin:0}
+.day .n{font-size:14px;width:24px;height:24px;line-height:24px;margin:0}
 .p{font-size:10.5px;line-height:15px;padding:0 3px;border-left-width:2px;border-radius:4px;letter-spacing:-.03em}
 .p.due{line-height:13px}
 .legend{font-size:12px}
@@ -561,7 +561,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05d';
+const APP_VERSION='2026-12-05e';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
