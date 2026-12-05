@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <title>고양이 캘린더</title>
+<script>try{const t=localStorage.getItem('catcal-theme');if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -139,6 +140,12 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 .row button,.crow button{min-height:42px;border:1px solid var(--line);border-radius:12px;background:transparent;font-size:13px}
 .add{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--wal);color:var(--van);font-size:14px}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.crow .c2{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.crow select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:light-dark(rgb(255 255 255/.6),transparent);font-size:15px;width:100%}
+.crow .age{grid-column:1/-1;font-size:12px;color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin:12px 0;border-radius:999px;background:light-dark(rgb(255 255 255/.55),rgb(255 255 255/.06))}
+.seg button{min-height:42px;border:0;border-radius:999px;background:transparent;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--wal);color:var(--van);font-weight:500}
 .hd{font-size:13px;color:var(--mut);margin:14px 0 4px}
 .box>.add,.box>.btns{margin:16px 0 14px}
 .file{display:inline-grid;place-items:center;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -177,7 +184,7 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 .legend{font-size:12px}
 .tg{grid-template-columns:minmax(0,1fr)}
 .set{grid-template-columns:minmax(0,1fr)}
-.row input,.row select,.crow input{font-size:16px}
+.row input,.row select,.crow input,.crow select{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.sw,.sw::after{transition:none}}
 </style>
@@ -226,6 +233,9 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
     <div class="ctl"><button class="ib x" data-close aria-label="닫기">✕</button></div>
   </header>
   <div class="tl">
+    <div class="g"><div class="gl">화면</div><div class="box b3">
+      <div class="seg" id="themeSeg" role="group" aria-label="화면 모드"><button data-theme-set="auto">자동</button><button data-theme-set="light">라이트</button><button data-theme-set="dark">다크</button></div>
+    </div></div>
     <div class="g"><div class="gl">관리 항목</div><div class="box b3">
       <p class="hd">짧은 이름은 달력 칸에 보이는 이름이에요. 주기 0은 반복 없이 기록만 하고, '건강'은 횟수를 따로 세요.</p>
       <div class="set" id="typeRows"></div>
@@ -377,12 +387,27 @@ function dueText(n){
   const r=diff(n.next,TODAY);
   return [r>0?`D-${r}`:r===0?'오늘':`${-r}일 지남`,r<0?'late':''];
 }
+const BREEDS=['코리안 숏헤어','믹스','페르시안','러시안 블루','브리티시 숏헤어','스코티시 폴드','먼치킨','랙돌','샴','아비시니안','노르웨이 숲','메인쿤','벵갈','아메리칸 숏헤어','터키시 앙고라','엑조틱 숏헤어','스핑크스','데본 렉스','셀커크 렉스','버만','봄베이','기타'];
+function ageText(b){
+  if(!b)return '';
+  const d=parse(b);if(isNaN(d)||d>TODAY)return '';
+  let m=(TODAY.getFullYear()-d.getFullYear())*12+TODAY.getMonth()-d.getMonth();if(TODAY.getDate()<d.getDate())m--;
+  return m<12?`${Math.max(m,0)}개월`:`${Math.floor(m/12)}살`;
+}
+function applyTheme(){
+  const t=S&&S.theme||'auto';
+  if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;
+  try{localStorage.setItem('catcal-theme',t)}catch(e){}
+  document.querySelector('meta[name=theme-color]').content=t==='dark'?'#1f1b1b':'#EFE8E1';
+  for(const b of document.querySelectorAll('[data-theme-set]'))b.setAttribute('aria-pressed',b.dataset.themeSet===t);
+}
 const longDate=d=>`${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`;
 
 // ---------- render ----------
 function render(){
   if(!S)return;
   migrateColors();
+  applyTheme();
   $('cats').innerHTML=S.cats.map(c=>`<button class="cat" data-cat="${esc(c.id)}" aria-pressed="${c.id===S.cur}">${esc(c.name)}</button>`).join('');
   const hasSample=!S.sampleDone&&Object.values(M).some(mo=>Object.values(mo).some(e=>e.x));
   $('sample').innerHTML=hasSample?`<div class="sample">처음 보여드리는 예시 기록이 들어 있어요. 직접 누른 기록은 그대로 남아요.<button class="ghost" id="clr">예시 지우기</button></div>`:'';
@@ -392,7 +417,8 @@ function render(){
 function renderCal(){
   const {y,m}=view;
   $('mTitle').textContent=`${y}년 ${m+1}월`;
-  $('mSub').textContent=`( ${curCat().name} | ${m+1}월 )`;
+  const cc=curCat(),info=[cc.name,cc.breed,ageText(cc.birth)].filter(Boolean).join(' · ');
+  $('mSub').textContent=`( ${info} | ${m+1}월 )`;
   const first=new Date(y,m,1),start=addD(first,-first.getDay());
   const last=new Date(y,m+1,0),cells=Math.ceil((first.getDay()+last.getDate())/7)*7;
   const dueMap={},gridEnd=addD(start,cells-1);
@@ -431,7 +457,14 @@ function renderSettings(){
     <div class="r2"><label class="lab">짧은 이름<input id="s-${esc(t.id)}" data-f="s" value="${esc(t.s)}"></label>
     <label class="lab">주기(일)<input id="e-${esc(t.id)}" data-f="every" type="number" inputmode="numeric" min="0" value="${+t.every||0}"></label>
     <label class="lab">종류<select id="k-${esc(t.id)}" data-f="kind"><option value="care"${t.kind==='care'?' selected':''}>관리</option><option value="health"${t.kind==='health'?' selected':''}>건강</option></select></label></div></div>`).join('');
-  $('catRows').innerHTML=S.cats.map(c=>`<div class="crow" data-cid="${esc(c.id)}"><input id="cn-${esc(c.id)}" value="${esc(c.name)}" aria-label="고양이 이름"><button data-cdel="${esc(c.id)}">삭제</button></div>`).join('');
+  $('catRows').innerHTML=S.cats.map(c=>{
+    const opts=['<option value="">품종 선택</option>',...BREEDS.map(b=>`<option${c.breed===b?' selected':''}>${b}</option>`)];
+    if(c.breed&&!BREEDS.includes(c.breed))opts.push(`<option selected>${esc(c.breed)}</option>`);
+    const age=ageText(c.birth);
+    return `<div class="crow" data-cid="${esc(c.id)}"><input id="cn-${esc(c.id)}" data-f="name" value="${esc(c.name)}" aria-label="고양이 이름"><button data-cdel="${esc(c.id)}">삭제</button>
+    <div class="c2"><label class="lab">생년월일<input type="date" id="cb-${esc(c.id)}" data-f="birth" value="${esc(c.birth||'')}" max="${TK}"></label>
+    <label class="lab">품종<select id="cs-${esc(c.id)}" data-f="breed">${opts.join('')}</select></label></div>${age?`<div class="age">지금 ${age}</div>`:''}</div>`;
+  }).join('');
 }
 
 // ---------- events ----------
@@ -444,6 +477,7 @@ function setSel(k){sel=k;const d=parse(k);view={y:d.getFullYear(),m:d.getMonth()
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b||!S)return;
   if(b.hasAttribute('data-close')){b.closest('dialog').close();return}
+  if(b.dataset.themeSet){S.theme=b.dataset.themeSet;save('settings');applyTheme();return}
   if(b.id==='openSet'){renderSettings();$('setDlg').showModal();b.blur();return}
   else if(b.dataset.cat){S.cur=b.dataset.cat;save('settings');render()}
   else if(b.dataset.k){setSel(b.dataset.k);const dl=$('dayDlg');if(!dl.open)dl.showModal();dl.scrollTop=0;document.activeElement.blur()}
@@ -472,6 +506,7 @@ $('exp').addEventListener('click',()=>{
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   $('bmsg').textContent='백업 파일을 받았어요.';
 });
+const okDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';
 const okColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#888888';
 $('imp').addEventListener('change',async ev=>{
   ev.stopPropagation();
@@ -481,7 +516,8 @@ $('imp').addEventListener('change',async ev=>{
     if(!v||!v.S||!Array.isArray(v.S.cats)||!Array.isArray(v.S.types)||!v.S.cats.length)throw 0;
     try{localStorage.setItem('catcal-prev',JSON.stringify({S,M}))}catch(e){}
     v.S.types=v.S.types.map(t=>({id:String(t.id),name:String(t.name||'').slice(0,40),s:String(t.s||'').slice(0,10),color:okColor(String(t.color)),every:Math.max(0,parseInt(t.every)||0),kind:t.kind==='health'?'health':'care'}));
-    v.S.cats=v.S.cats.map(c=>({id:String(c.id),name:String(c.name||'').slice(0,20)}));
+    v.S.cats=v.S.cats.map(c=>({id:String(c.id),name:String(c.name||'').slice(0,20),birth:okDate(String(c.birth||'')),breed:String(c.breed||'').slice(0,20)}));
+    v.S.theme=['light','dark'].includes(v.S.theme)?v.S.theme:'auto';
     S=v.S;M=v.M&&typeof v.M==='object'?v.M:{};
     if(!S.cats.find(c=>c.id===S.cur))S.cur=S.cats[0].id;
     save('settings');render();
@@ -492,14 +528,14 @@ $('pg-items').addEventListener('change',ev=>{
   const el=ev.target;if(el.id==='imp')return;
   const row=el.closest('.row'),crow=el.closest('.crow');
   if(row){const t=typeById(row.dataset.id);if(!t)return;const f=el.dataset.f;if(!f)return;t[f]=f==='every'?Math.max(0,parseInt(el.value)||0):el.value.slice(0,40)}
-  else if(crow){const c=S.cats.find(c=>c.id===crow.dataset.cid);if(c)c.name=el.value.slice(0,20)||'이름 없음'}
+  else if(crow){const c=S.cats.find(c=>c.id===crow.dataset.cid);if(!c)return;const f=el.dataset.f;if(f==='birth')c.birth=okDate(el.value);else if(f==='breed')c.breed=el.value.slice(0,20);else c.name=el.value.slice(0,20)||'이름 없음'}
   else return;
   save('settings');el.blur();render();
 });
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05o';
+const APP_VERSION='2026-12-05p';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
