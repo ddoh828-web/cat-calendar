@@ -220,7 +220,8 @@ let S=null;   // settings: {cats,types,cur,sampleDone}
 let M={};     // months: {"2026-12": {"cat|2026-12-04": {d:[],m:"",x:1}}}
 let sel=key(TODAY), view={y:TODAY.getFullYear(),m:TODAY.getMonth()};
 let store=null, mode='loading';
-const dirty=new Set(); let timer=null, writing=false;
+const dirty=new Set(), inflight=new Set(); let timer=null, writing=false;
+const busy=k=>dirty.has(k)||inflight.has(k);
 
 function defaults(){
   const c={id:'c1',name:'우리 고양이'};
@@ -247,9 +248,12 @@ async function flush(){
   try{
     if(mode==='db'){
       for(const w of [...dirty]){
-        dirty.delete(w);
-        if(w==='settings')await store.doc('settings').set(JSON.parse(JSON.stringify(S)));
-        else await store.doc('m-'+w).set({log:prune(M[w]||{})});
+        dirty.delete(w);inflight.add(w);
+        try{
+          if(w==='settings')await store.doc('settings').set(JSON.parse(JSON.stringify(S)));
+          else await store.doc('m-'+w).set({log:prune(M[w]||{})});
+        }catch(e){dirty.add(w);throw e}
+        finally{inflight.delete(w)}
       }
       setStatus('저장됨');
     }else{
@@ -283,10 +287,10 @@ async function boot(){
       let gotS=false;const nm={};
       for(const d of snap.docs){
         const v=d.data();
-        if(d.id==='settings'){gotS=true;if(!dirty.has('settings'))S=JSON.parse(JSON.stringify(v))}
-        else if(d.id.startsWith('m-')){const mo=d.id.slice(2);nm[mo]=dirty.has(mo)?M[mo]:JSON.parse(JSON.stringify(v.log||{}))}
+        if(d.id==='settings'){gotS=true;if(!busy('settings'))S=JSON.parse(JSON.stringify(v))}
+        else if(d.id.startsWith('m-')){const mo=d.id.slice(2);nm[mo]=busy(mo)?M[mo]:JSON.parse(JSON.stringify(v.log||{}))}
       }
-      for(const mo of dirty)if(mo!=='settings'&&!nm[mo]&&M[mo])nm[mo]=M[mo];
+      for(const mo of [...dirty,...inflight])if(mo!=='settings'&&!nm[mo]&&M[mo])nm[mo]=M[mo];
       if(!gotS&&snap.metadata.fromCache)return;
       if(gotS)M=nm;
       if(mode==='loading'){mode='db';if(!gotS){defaults();save('settings');for(const mo in M)save(mo)}}
@@ -418,6 +422,7 @@ $('menu').addEventListener('click',()=>{
 });
 const closeSide=()=>{
   if(!side.classList.contains('open'))return;
+  if(side.contains(document.activeElement))document.activeElement.blur();
   side.classList.remove('open');$('scrim').hidden=true;
   Object.assign(document.body.style,{position:'',top:'',left:'',right:''});
   window.scrollTo(0,lockY);
@@ -450,7 +455,7 @@ $('imp').addEventListener('change',async ev=>{
 });
 $('settings').addEventListener('change',ev=>{
   const el=ev.target;if(el.id==='imp')return;
-  constrow=el.closest('.row'),crow=el.closest('.crow');
+  const row=el.closest('.row'),crow=el.closest('.crow');
   if(row){const t=typeById(row.dataset.id);if(!t)return;const f=el.dataset.f;t[f]=f==='every'?Math.max(0,parseInt(el.value)||0):el.value.slice(0,40)}
   else if(crow){const c=S.cats.find(c=>c.id===crow.dataset.cid);if(c)c.name=el.value.slice(0,20)||'이름 없음'}
   save('settings');el.blur();render();
