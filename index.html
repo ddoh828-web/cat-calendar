@@ -301,8 +301,8 @@ body::after{width:200px;height:390px}
       <button class="add" id="addCat">+ 고양이 추가</button>
     </div></div>
     <div class="g" id="backup" hidden><div class="gl">백업</div><div class="box b4">
-      <p class="hd">기록은 이 브라우저에만 저장돼요. 다른 기기로 옮기거나 브라우저 데이터를 지우기 전에 백업 파일을 받아 두세요.</p>
-      <div class="btns"><button class="add" id="exp">백업 파일 받기</button><label class="add file" for="imp">백업 불러오기</label></div>
+      <p class="hd">기록은 이 브라우저에만 저장돼요. 다른 기기로 옮기거나 브라우저 데이터를 지우기 전에 백업하기를 눌러 파일로 보관해 두세요. 휴대폰에서는 공유 창의 '파일에 저장'을 고르면 돼요.</p>
+      <div class="btns"><button class="add" id="exp">백업하기</button><label class="add file" for="imp">백업 불러오기</label></div>
       <input type="file" id="imp" accept="application/json,.json" hidden>
       <p class="hd" id="bmsg"></p>
     </div></div>
@@ -575,11 +575,20 @@ document.addEventListener('click',ev=>{
 });
 $('memo').addEventListener('input',()=>{const e=entry(sel,true);e.m=$('memo').value.slice(0,500);delete e.x;save(mk(sel))});
 $('memo').addEventListener('blur',()=>renderCal());
-$('exp').addEventListener('click',()=>{
-  const blob=new Blob([JSON.stringify({app:'catcal',v:1,S,M},null,1)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`고양이캘린더-백업-${TK}.json`;
+$('exp').addEventListener('click',async()=>{
+  const name=`고양이캘린더-백업-${TK}.json`,text=JSON.stringify({app:'catcal',v:1,S,M},null,1);
+  // 휴대폰: 공유 창을 띄워 '파일에 저장'으로 바로 보관
+  const touch=matchMedia('(pointer:coarse)').matches;
+  if(touch&&navigator.canShare){
+    const file=new File([text],name,{type:'application/json'});
+    if(navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file]});$('bmsg').textContent='백업했어요. 저장한 위치(예: 파일 앱)에서 파일을 확인해 두세요.';return}
+      catch(e){if(e&&e.name==='AbortError'){$('bmsg').textContent='백업을 취소했어요.';return}}
+    }
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  $('bmsg').textContent='백업 파일을 받았어요.';
+  $('bmsg').textContent='백업했어요. 다운로드 폴더에 저장돼요.';
 });
 const okDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';
 const okColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#888888';
@@ -618,7 +627,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-06n';
+const APP_VERSION='2026-12-06o';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
