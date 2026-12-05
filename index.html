@@ -460,7 +460,9 @@ function renderCal(){
   const dueMap={},gridEnd=addD(start,cells-1);
   for(const t of S.types){
     const n=nextDue(t);if(!n)continue;
-    let d=n.next&&n.next>TODAY?n.next:TODAY;
+    // 마지막 기록부터 주기대로 이어서 (기록이 없으면 오늘부터)
+    let d=n.next||TODAY;
+    if(d<start)d=addD(d,Math.ceil(diff(start,d)/t.every)*t.every);
     for(let i=0;d<=gridEnd&&i<400;i++,d=addD(d,t.every)){
       if(d>=start){const k=key(d);(dueMap[k]=dueMap[k]||[]).push(t)}
     }
@@ -571,7 +573,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05z';
+const APP_VERSION='2026-12-06a';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
