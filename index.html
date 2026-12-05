@@ -128,14 +128,14 @@ body::after{left:-60px;top:120px;transform:scaleX(-1) rotate(150deg);opacity:.2}
 .day.today .n{position:relative}
 .sw::after{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23C9A9A3'%3E%3Cellipse cx='12' cy='16.2' rx='5.4' ry='4.6'/%3E%3Cellipse cx='5.3' cy='10.4' rx='2.2' ry='2.7' transform='rotate%28-18 5.3 10.4%29'/%3E%3Cellipse cx='9.4' cy='6.4' rx='2.3' ry='2.9' transform='rotate%28-6 9.4 6.4%29'/%3E%3Cellipse cx='14.6' cy='6.4' rx='2.3' ry='2.9' transform='rotate%286 14.6 6.4%29'/%3E%3Cellipse cx='18.7' cy='10.4' rx='2.2' ry='2.7' transform='rotate%2818 18.7 10.4%29'/%3E%3C/svg%3E") center/15px no-repeat}
 .dh{display:flex;align-items:center;gap:2px}
-.mm{width:13px;height:13px;flex:none;background:var(--choc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z'/%3E%3Cpath d='M14 3v6h6M8 13h8M8 17h5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z'/%3E%3Cpath d='M14 3v6h6M8 13h8M8 17h5'/%3E%3C/svg%3E") center/contain no-repeat}
+.mm{width:10px;height:10px;flex:none;margin-left:1px;background:var(--choc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M3 3.5l5.2 4.6c1.2-.4 2.4-.6 3.8-.6s2.6.2 3.8.6L21 3.5V13c0 4.7-4 8-9 8s-9-3.3-9-8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M3 3.5l5.2 4.6c1.2-.4 2.4-.6 3.8-.6s2.6.2 3.8.6L21 3.5V13c0 4.7-4 8-9 8s-9-3.3-9-8z'/%3E%3C/svg%3E") center/contain no-repeat}
 .note{margin-top:16px;padding:16px 18px;border-radius:22px;background:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.06))}
 .note-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .note-h b{font-size:15px;font-weight:700}
 .note-h .open{margin-left:auto;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--wal);color:var(--van);font-size:13px;font-weight:500}
 .note-m{margin:10px 0 0;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 .note-m.none{color:var(--mut)}
-.note-m .mm{display:inline-block;vertical-align:-2px;margin-right:6px}
+
 /* record */
 .tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
 .t{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border:0;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:0;background:none;color:inherit;text-align:left;font-size:15px}
@@ -479,7 +479,7 @@ function renderCal(){
   $('grid').innerHTML=h;
   const sd=parse(sel),se=entry(sel,false),memo=se&&se.m?se.m.trim():'';
   $('note').innerHTML=`<div class="note-h"><b>${sd.getMonth()+1}월 ${sd.getDate()}일 ${WD[sd.getDay()]}요일${sel===TK?' · 오늘':''}</b><button class="open" id="openDay">기록하기 ›</button></div>`+
-    (memo?`<p class="note-m"><i class="mm" aria-hidden="true"></i>${esc(memo)}</p>`:`<p class="note-m none">메모가 없어요. 날짜를 한 번 더 누르거나 '기록하기'를 누르면 적을 수 있어요.</p>`);
+    (memo?`<p class="note-m">${esc(memo)}</p>`:`<p class="note-m none">메모가 없어요. 날짜를 한 번 더 누르거나 '기록하기'를 누르면 적을 수 있어요.</p>`);
 }
 function renderDay(){
   const d=parse(sel),e=entry(sel,false);
@@ -578,7 +578,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-06e';
+const APP_VERSION='2026-12-06f';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
