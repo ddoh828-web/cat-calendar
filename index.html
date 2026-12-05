@@ -128,7 +128,7 @@ body::after{left:-60px;top:120px;transform:scaleX(-1) rotate(150deg);opacity:.2}
 .day.today .n{position:relative}
 .sw::after{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23C9A9A3'%3E%3Cellipse cx='12' cy='16.2' rx='5.4' ry='4.6'/%3E%3Cellipse cx='5.3' cy='10.4' rx='2.2' ry='2.7' transform='rotate%28-18 5.3 10.4%29'/%3E%3Cellipse cx='9.4' cy='6.4' rx='2.3' ry='2.9' transform='rotate%28-6 9.4 6.4%29'/%3E%3Cellipse cx='14.6' cy='6.4' rx='2.3' ry='2.9' transform='rotate%286 14.6 6.4%29'/%3E%3Cellipse cx='18.7' cy='10.4' rx='2.2' ry='2.7' transform='rotate%2818 18.7 10.4%29'/%3E%3C/svg%3E") center/15px no-repeat}
 .dh{display:flex;align-items:center;gap:2px}
-.mm{width:10px;height:10px;flex:none;margin-left:1px;background:var(--choc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M3 3.5l5.2 4.6c1.2-.4 2.4-.6 3.8-.6s2.6.2 3.8.6L21 3.5V13c0 4.7-4 8-9 8s-9-3.3-9-8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M3 3.5l5.2 4.6c1.2-.4 2.4-.6 3.8-.6s2.6.2 3.8.6L21 3.5V13c0 4.7-4 8-9 8s-9-3.3-9-8z'/%3E%3C/svg%3E") center/contain no-repeat}
+.mm{width:10px;height:10px;flex:none;margin-left:2px;background:var(--choc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' fill-rule='evenodd'%3E%3Cpath d='M5 3h14a2 2 0 0 1 2 2v9.5h-4.5a2 2 0 0 0-2 2V21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 7.5h10v2H7zM7 11.5h7v2H7z'/%3E%3Cpath d='M16.5 16.5H21L16.5 21z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' fill-rule='evenodd'%3E%3Cpath d='M5 3h14a2 2 0 0 1 2 2v9.5h-4.5a2 2 0 0 0-2 2V21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 7.5h10v2H7zM7 11.5h7v2H7z'/%3E%3Cpath d='M16.5 16.5H21L16.5 21z'/%3E%3C/svg%3E") center/contain no-repeat}
 .note{margin-top:16px;padding:16px 18px;border-radius:22px;background:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.06))}
 .note-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .note-h b{font-size:15px;font-weight:700}
@@ -578,7 +578,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-06f';
+const APP_VERSION='2026-12-06g';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
