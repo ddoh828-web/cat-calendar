@@ -470,7 +470,7 @@ function renderCal(){
   let h=WD.map((w,i)=>`<div class="wd ${i===0?'su':i===6?'sa':''}">${w}</div>`).join('');
   for(let i=0;i<cells;i++){
     const d=addD(start,i),k=key(d),e=entry(k,false);
-    const e0=entry(k,false),has=!!(e0&&e0.d.length),soon=!showDue&&!has&&(dueMap[k]||[]).length>0,cls=['day',has?'has':'',soon?'soon':'',d.getMonth()!==m?'out':'',d.getDay()===0?'su':d.getDay()===6?'sa':'',k===TK?'today':''].join(' ');
+    const e0=entry(k,false),has=!!(e0&&e0.d.some(typeById)),soon=!showDue&&!has&&(dueMap[k]||[]).length>0,cls=['day',has?'has':'',soon?'soon':'',d.getMonth()!==m?'out':'',d.getDay()===0?'su':d.getDay()===6?'sa':'',k===TK?'today':''].join(' ');
     const pills=(e?e.d:[]).map(typeById).filter(Boolean).map(t=>`<span class="p" style="--c:${esc(t.color)}" title="${esc(t.name)}">${esc(t.s||t.name)}</span>`).join('');
     const due=(showDue?dueMap[k]||[]:[]).filter(t=>!(e&&e.d.includes(t.id))).map(t=>`<span class="p due" style="--c:${esc(t.color)}" title="${esc(t.name)} 예정">${esc(t.s||t.name)}</span>`).join('');
     h+=`<button class="${cls}" data-k="${k}" aria-pressed="${k===sel}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일"><span class="n num">${d.getDate()}</span><span class="pills">${pills}${due}</span>${e&&e.m?'<span class="memo-dot" title="메모 있음"></span>':''}</button>`;
@@ -573,7 +573,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-06a';
+const APP_VERSION='2026-12-06b';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
