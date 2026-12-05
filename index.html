@@ -329,8 +329,15 @@ function renderCal(){
   $('month').textContent=`${y}년 ${m+1}월`;
   const first=new Date(y,m,1),start=addD(first,-first.getDay());
   const last=new Date(y,m+1,0),cells=Math.ceil((first.getDay()+last.getDate())/7)*7;
-  const dueMap={};
-  for(const t of S.types){const n=nextDue(t);if(n&&n.next){const k=key(n.next<TODAY?TODAY:n.next);(dueMap[k]=dueMap[k]||[]).push(t)}}
+  const dueMap={},gridEnd=addD(start,cells-1);
+  // 주기가 있는 항목: 다음 예정일(지났거나 기록이 없으면 오늘)부터 주기마다 반복해서 표시
+  for(const t of S.types){
+    const n=nextDue(t);if(!n)continue;
+    let d=n.next&&n.next>TODAY?n.next:TODAY;
+    for(let i=0;d<=gridEnd&&i<400;i++,d=addD(d,t.every)){
+      if(d>=start){const k=key(d);(dueMap[k]=dueMap[k]||[]).push(t)}
+    }
+  }
   let h=WD.map(w=>`<div class="wd">${w}</div>`).join('');
   for(let i=0;i<cells;i++){
     const d=addD(start,i),k=key(d),e=entry(k,false);
@@ -340,7 +347,7 @@ function renderCal(){
     h+=`<button class="${cls}" data-k="${k}" aria-pressed="${k===sel}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일"><span class="n">${d.getDate()}</span><span class="pills">${pills}${due}</span>${e&&e.m?'<span class="memo-dot" title="메모 있음"></span>':''}</button>`;
   }
   $('grid').innerHTML=h;
-  $('legend').innerHTML=S.types.map(t=>`<span><i style="--c:${esc(t.color)}"></i>${esc(t.name)}</span>`).join('')+'<span>점선 = 다음 예정일</span>';
+  $('legend').innerHTML=S.types.map(t=>`<span><i style="--c:${esc(t.color)}"></i>${esc(t.name)}</span>`).join('')+'<span>점선 = 주기에 따른 예정일</span>';
 }
 function renderDay(){
   const d=parse(sel),e=entry(sel,false);
