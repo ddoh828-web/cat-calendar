@@ -132,7 +132,7 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 .set{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 32px}
 .row{display:grid;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
 .r1{display:grid;grid-template-columns:40px minmax(0,1fr) 56px;gap:8px}
-.r2{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);gap:8px}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px}
 .lab{display:grid;gap:2px;font-size:12px;color:var(--mut)}
 .row input,.row select,.crow input{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:light-dark(rgb(255 255 255/.6),transparent);font-size:15px;width:100%}
 .row input[type=color]{padding:3px;height:42px}
@@ -243,7 +243,7 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
       <div class="seg" id="themeSeg" role="group" aria-label="화면 모드"><button data-theme-set="auto">자동</button><button data-theme-set="light">라이트</button><button data-theme-set="dark">다크</button></div>
     </div></div>
     <div class="g"><div class="gl">관리 항목</div><div class="box b3">
-      <p class="hd">짧은 이름은 달력 칸에 보이는 이름이에요. 주기 0은 반복 없이 기록만 하고, '건강'은 횟수를 따로 세요.</p>
+      <p class="hd">짧은 이름은 달력 칸에 보이는 이름이에요. 주기 0은 반복 없이 기록만 해요.</p>
       <div class="set" id="typeRows"></div>
       <button class="add" id="addType">+ 항목 추가</button>
     </div></div>
@@ -461,8 +461,7 @@ function renderSettings(){
     <div class="r1"><input type="color" id="c-${esc(t.id)}" data-f="color" value="${esc(t.color)}" aria-label="색">
     <input id="n-${esc(t.id)}" data-f="name" value="${esc(t.name)}" aria-label="이름"><button data-del="${esc(t.id)}">삭제</button></div>
     <div class="r2"><label class="lab">짧은 이름<input id="s-${esc(t.id)}" data-f="s" value="${esc(t.s)}"></label>
-    <label class="lab">주기(일)<input id="e-${esc(t.id)}" data-f="every" type="number" inputmode="numeric" min="0" value="${+t.every||0}"></label>
-    <label class="lab">종류<select id="k-${esc(t.id)}" data-f="kind"><option value="care"${t.kind==='care'?' selected':''}>관리</option><option value="health"${t.kind==='health'?' selected':''}>건강</option></select></label></div></div>`).join('');
+    <label class="lab">주기(일)<input id="e-${esc(t.id)}" data-f="every" type="number" inputmode="numeric" min="0" value="${+t.every||0}"></label></div></div>`).join('');
   $('catRows').innerHTML=S.cats.map(c=>{
     const opts=['<option value="">품종 선택</option>',...BREEDS.map(b=>`<option${c.breed===b?' selected':''}>${b}</option>`)];
     if(c.breed&&!BREEDS.includes(c.breed))opts.push(`<option selected>${esc(c.breed)}</option>`);
@@ -541,7 +540,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05q';
+const APP_VERSION='2026-12-05r';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
