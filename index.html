@@ -168,6 +168,7 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 #mTitle{display:flex;align-items:baseline;gap:16px}
 #mTitle .mn{font:300 clamp(56px,7vw,76px)/.9 "Noto Serif KR",serif;letter-spacing:-.03em}
 #mTitle .my{display:inline-flex;align-items:center;gap:12px;font:400 clamp(20px,2.4vw,25px)/1 "Noto Serif KR",serif;letter-spacing:.04em}
+#mTitle .age{align-self:flex-end;margin-left:-2px;padding:2px 9px;border-radius:999px;background:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.08));font:400 12px/1.4 "Noto Sans KR",sans-serif;letter-spacing:0;color:var(--mut)}
 #mTitle .my i{display:block;width:1px;height:.85em;background:currentColor;opacity:.55}
 .calfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:14px}
 .calfoot .hint{margin:0 0 0 4px}
@@ -449,7 +450,7 @@ function render(){
 }
 function renderCal(){
   const {y,m}=view;
-  $('mTitle').innerHTML=`<span class="mn">${m+1}</span><span class="my"><i aria-hidden="true"></i>${y}</span>`;
+  $('mTitle').innerHTML=`<span class="mn">${m+1}</span><span class="my"><i aria-hidden="true"></i>${y}${ageText(curCat().birth)?`<small class="age">${ageText(curCat().birth)}</small>`:''}</span>`;
   $('mTitle').setAttribute('aria-label',`${y}년 ${m+1}월`);
   const first=new Date(y,m,1),start=addD(first,-first.getDay());
   const last=new Date(y,m+1,0),cells=Math.ceil((first.getDay()+last.getDate())/7)*7;
@@ -570,7 +571,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05y';
+const APP_VERSION='2026-12-05z';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
