@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ece7e1">
+<meta name="theme-color" content="#F3E9DA">
 <meta name="apple-mobile-web-app-title" content="고양이 캘린더">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18,10 +18,10 @@
 /* VOICE everyday, calm and refined, like a salon's printed booking calendar
    IDEA a warm-greige home app: a drawer of pages (홈·달력·기록·설정), one job per page
    PICTURE the month itself: a large serif numeral beside the year, white tiles set on greige
-   COLOUR greige ground, ivory cards, walnut brown nav, honey-gold accent; red Sunday, blue Saturday
+   COLOUR palette: milk chocolate #6B4632 (nav, chosen), latte #C9A98A (lines, accents), vanilla cream #F3E9DA (ground)
    TYPE Cormorant Garamond for numerals, Noto Serif KR for titles, Noto Sans KR for text
    LAYOUT laptop: brown side drawer + one page; phone: page above a bottom tab bar */
-:root{color-scheme:light dark;--bg:light-dark(#ece7e1,#191512);--card:light-dark(#fbf9f6,#25201b);--ink:light-dark(#3a322d,#efe8e1);--mut:light-dark(#8d8077,#a99c92);--line:light-dark(#e4ddd5,#3a322b);--wal:light-dark(#8a6a55,#5d4636);--gold:#b5782b;--sun:light-dark(#b0565a,#e08a8d);--sat:light-dark(#4b6a98,#8fb0e0);--pink:#c4506e}
+:root{color-scheme:light dark;--choc:#6B4632;--latte:#C9A98A;--van:#F3E9DA;--bg:light-dark(var(--van),#1c1511);--card:light-dark(#fffaf3,#2a201a);--ink:light-dark(#3d2a1f,#f3e9da);--mut:light-dark(#8a6f5c,#bfa58d);--line:light-dark(#e6d5c0,#43342a);--wal:var(--choc);--gold:var(--latte);--sun:light-dark(#a54b3c,#e39a88);--sat:light-dark(#4f6585,#9fb4d6);--pink:#b5485e}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -34,20 +34,20 @@ button{cursor:pointer}
 .num{font-family:"Cormorant Garamond","Noto Serif KR",serif;font-weight:500}
 .app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
 /* side drawer / tab bar */
-.tabs{position:sticky;top:0;height:100vh;background:var(--wal);color:#fff;padding:28px 16px;display:flex;flex-direction:column;gap:6px;border-radius:0 28px 28px 0}
-.brand{display:flex;align-items:center;gap:10px;padding:0 10px 22px;margin-bottom:10px;border-bottom:1px solid rgb(255 255 255/.18);font-size:18px}
+.tabs{position:sticky;top:0;height:100vh;background:var(--wal);color:var(--van);padding:28px 16px;display:flex;flex-direction:column;gap:6px;border-radius:0 28px 28px 0}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 22px;margin-bottom:10px;border-bottom:1px solid rgb(201 169 138/.4);font-size:18px}
 .brand img{width:38px;height:38px;border-radius:50%;border:2px solid rgb(255 255 255/.7)}
-.tab{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border:0;border-radius:14px;background:transparent;color:rgb(255 255 255/.82);font-size:15px;text-align:left}
+.tab{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border:0;border-radius:14px;background:transparent;color:rgb(243 233 218/.78);font-size:15px;text-align:left}
 .tab svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.tab[aria-current=page]{background:rgb(255 255 255/.16);color:#fff;font-weight:500}
+.tab[aria-current=page]{background:rgb(201 169 138/.3);color:var(--van);font-weight:500}
 .status{margin-top:auto;padding:0 12px;font-size:12px;color:rgb(255 255 255/.7)}
 /* content */
 .wrap{padding:28px clamp(16px,4vw,48px) 48px;max-width:1040px;width:100%}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px}
 .mbrand{display:none}
 .cats{display:flex;gap:8px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.cat{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px}
-.cat[aria-pressed=true]{background:var(--wal);border-color:var(--wal);color:#fff}
+.cat{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--latte);background:var(--card);font-size:14px}
+.cat[aria-pressed=true]{background:var(--wal);border-color:var(--wal);color:var(--van)}
 .card{background:var(--card);border-radius:24px;padding:22px}
 .h{font-size:20px;margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .h small{font:13px "Noto Sans KR",sans-serif;color:var(--mut)}
@@ -93,7 +93,7 @@ button{cursor:pointer}
 .day .n{font-size:20px;line-height:28px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;margin:-2px 0 0 -3px}
 .day.su .n{color:var(--sun)}.day.sa .n{color:var(--sat)}
 .day.today .n{border:1px solid var(--ink)}
-.day[aria-pressed=true]{border-color:var(--gold)}
+.day[aria-pressed=true]{border-color:var(--choc);box-shadow:inset 0 0 0 1px var(--latte)}
 .pills{display:flex;flex-direction:column;gap:3px}
 .p{font-size:12px;line-height:18px;padding:0 6px;border-radius:6px;background:color-mix(in srgb,var(--c) 18%,var(--card));border-left:3px solid var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p.due{background:transparent;border:1px dashed var(--c);color:var(--mut);line-height:16px}
@@ -127,15 +127,15 @@ textarea{width:100%;min-height:110px;border:0;border-radius:18px;padding:14px 16
 .row input[type=color]{padding:3px;height:42px}
 .row input[type=number]{text-align:right}
 .row button,.crow button{min-height:42px;border:1px solid var(--line);border-radius:12px;background:transparent;font-size:13px}
-.add{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--wal);color:#fff;font-size:14px}
+.add{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--wal);color:var(--van);font-size:14px}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;padding:12px;border-radius:18px;background:var(--card)}
 .hd{font-size:13px;color:var(--mut);margin:0 0 14px}
 .file{display:inline-grid;place-items:center;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .sec{margin-top:34px}
-.upd{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:var(--wal);color:#fff;font-size:14px;box-shadow:0 6px 24px rgb(0 0 0/.18);white-space:nowrap}
+.upd{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:var(--wal);color:var(--van);font-size:14px;box-shadow:0 6px 24px rgb(0 0 0/.18);white-space:nowrap}
 .upd[hidden]{display:none}
-.upd button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:var(--wal);font-size:13px;font-weight:500}
+.upd button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--van);color:var(--wal);font-size:13px;font-weight:500}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
 .app{display:block}
@@ -555,7 +555,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05b';
+const APP_VERSION='2026-12-05c';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
