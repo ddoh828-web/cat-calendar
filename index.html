@@ -149,7 +149,7 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 /* items */
 .set{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 32px}
 .row{display:grid;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
-.r1{display:grid;grid-template-columns:40px minmax(0,1fr) 56px;gap:8px}
+.r1{display:grid;grid-template-columns:42px minmax(0,1fr) 56px;gap:8px;align-items:end}
 .r2{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px}
 .lab{display:grid;gap:2px;font-size:12px;color:var(--mut)}
 .row input,.row select,.crow input{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:light-dark(rgb(255 255 255/.6),transparent);font-size:15px;width:100%}
@@ -272,7 +272,7 @@ body::after{width:200px;height:390px}
       <button class="t" data-due-tg aria-pressed="true" style="--c:var(--wal)"><i></i><span>달력에 예정일 점선 칸 보이기</span><b class="sw" aria-hidden="true"></b></button>
     </div></div>
     <div class="g"><div class="gl">관리 항목</div><div class="box b3">
-      <p class="hd">짧은 이름은 달력 칸에 보이는 이름이에요. 주기 0은 반복 없이 기록만 해요.</p>
+      <p class="hd">위 칸은 달력 칸에, 아래 칸은 기록 창에 보이는 이름이에요. 주기를 비워 두면 반복 없이 기록만 해요.</p>
       <div class="set" id="typeRows"></div>
       <button class="add" id="addType">+ 항목 추가</button>
     </div></div>
@@ -472,8 +472,8 @@ function renderCal(){
   for(let i=0;i<cells;i++){
     const d=addD(start,i),k=key(d),e=entry(k,false);
     const cls=['day',d.getMonth()!==m?'out':'',d.getDay()===0?'su':d.getDay()===6?'sa':'',k===TK?'today':''].join(' ');
-    const pills=(e?e.d:[]).map(typeById).filter(Boolean).map(t=>`<span class="p" style="--c:${esc(t.color)}" title="${esc(t.name)}">${esc(t.s||t.name)}</span>`).join('');
-    const due=(showDue?dueMap[k]||[]:[]).filter(t=>!(e&&e.d.includes(t.id))).map(t=>`<span class="p due" style="--c:${esc(t.color)}" title="${esc(t.name)} 예정">${esc(t.s||t.name)}</span>`).join('');
+    const pills=(e?e.d:[]).map(typeById).filter(Boolean).map(t=>`<span class="p" style="--c:${esc(t.color)}" title="${esc(t.name)}">${esc(t.s||t.name||'새 항목')}</span>`).join('');
+    const due=(showDue?dueMap[k]||[]:[]).filter(t=>!(e&&e.d.includes(t.id))).map(t=>`<span class="p due" style="--c:${esc(t.color)}" title="${esc(t.name||t.s)} 예정">${esc(t.s||t.name||'새 항목')}</span>`).join('');
     h+=`<button class="${cls}" data-k="${k}" aria-pressed="${k===sel}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일"><span class="dh"><span class="n num">${d.getDate()}</span>${e&&e.m?'<i class="mm" title="메모 있음"></i>':''}</span><span class="pills">${pills}${due}</span></button>`;
   }
   $('grid').innerHTML=h;
@@ -485,7 +485,7 @@ function renderDay(){
   const d=parse(sel),e=entry(sel,false);
   $('dTitle').innerHTML=`<i class="paw" aria-hidden="true"></i>${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`;
   $('rSub').textContent=`( ${curCat().name} | ${sel===TK?'오늘':d.getFullYear()+'년'} )`;
-  const row=t=>`<button class="t" data-t="${esc(t.id)}" style="--c:${esc(t.color)}" aria-pressed="${!!(e&&e.d.includes(t.id))}"><i></i><span>${esc(t.name)}</span><b class="sw" aria-hidden="true"></b></button>`;
+  const row=t=>`<button class="t" data-t="${esc(t.id)}" style="--c:${esc(t.color)}" aria-pressed="${!!(e&&e.d.includes(t.id))}"><i></i><span>${esc(t.name||t.s||'새 항목')}</span><b class="sw" aria-hidden="true"></b></button>`;
   $('toggles').innerHTML=S.types.length?`<div class="g"><div class="gl">관리 항목</div><div class="box b2"><div class="tg">${S.types.map(row).join('')}</div></div></div>`:'';
   if(document.activeElement!==$('memo'))$('memo').value=e?e.m:'';
 }
@@ -493,9 +493,9 @@ function renderSettings(){
   if($('pg-items').contains(document.activeElement)&&document.activeElement.tagName!=='BUTTON')return;
   $('typeRows').innerHTML=S.types.map(t=>`<div class="row" data-id="${esc(t.id)}" style="--c:${esc(t.color)}">
     <div class="r1"><input type="color" id="c-${esc(t.id)}" data-f="color" value="${esc(t.color)}" aria-label="색">
-    <input id="n-${esc(t.id)}" data-f="name" value="${esc(t.name)}" aria-label="이름"><button data-del="${esc(t.id)}">삭제</button></div>
-    <div class="r2"><label class="lab">짧은 이름<input id="s-${esc(t.id)}" data-f="s" value="${esc(t.s)}"></label>
-    <label class="lab">주기(일)<input id="e-${esc(t.id)}" data-f="every" type="number" inputmode="numeric" min="0" value="${+t.every||0}"></label></div></div>`).join('');
+    <label class="lab">달력에 보일 이름<input id="s-${esc(t.id)}" data-f="s" value="${esc(t.s)}" maxlength="10" placeholder="두세 글자면 깔끔해요"></label><button data-del="${esc(t.id)}">삭제</button></div>
+    <div class="r2"><label class="lab">자세한 이름<input id="n-${esc(t.id)}" data-f="name" value="${esc(t.name)}" placeholder="기록할 때 보일 이름"></label>
+    <label class="lab">주기(일)<input id="e-${esc(t.id)}" data-f="every" type="number" inputmode="numeric" min="0" value="${+t.every||''}" placeholder="반복 없음"></label></div></div>`).join('');
   $('catRows').innerHTML=S.cats.map(c=>{
     const opts=['<option value="">품종 선택</option>',...BREEDS.map(b=>`<option${c.breed===b?' selected':''}>${b}</option>`)];
     if(c.breed&&!BREEDS.includes(c.breed))opts.push(`<option selected>${esc(c.breed)}</option>`);
@@ -531,7 +531,7 @@ document.addEventListener('click',ev=>{
     for(const mo in M)for(const id in M[mo]){const e=M[mo][id];if(e.x){delete M[mo][id];save(mo)}}
     S.sampleDone=true;save('settings');render();
   }
-  else if(b.id==='addType'){const id=uid();S.types.push({id,name:'새 항목',s:'새',color:'#A8825F',every:0,kind:'care'});save('settings');b.blur();render();setTimeout(()=>{const n=$('n-'+id);if(n){n.focus();n.select()}},0)}
+  else if(b.id==='addType'){const id=uid();S.types.push({id,name:'',s:'',color:'#A8825F',every:0,kind:'care'});save('settings');b.blur();render();setTimeout(()=>{const n=$('s-'+id);if(n){n.focus();n.select()}},0)}
   else if(b.id==='addCat'){const id=uid();S.cats.push({id,name:'새 고양이'});S.cur=id;save('settings');b.blur();render();setTimeout(()=>{const n=$('cn-'+id);if(n){n.focus();n.select()}},0)}
   else if(b.dataset.del||b.dataset.cdel){
     if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='정말?';setTimeout(()=>{if(b.isConnected){b.dataset.armed='';b.textContent='삭제'}},3000);return}
@@ -578,7 +578,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-06g';
+const APP_VERSION='2026-12-06h';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
