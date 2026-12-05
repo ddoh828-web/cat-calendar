@@ -133,6 +133,9 @@ textarea{width:100%;min-height:110px;border:0;border-radius:18px;padding:14px 16
 .file{display:inline-grid;place-items:center;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .sec{margin-top:34px}
+.upd{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:var(--wal);color:#fff;font-size:14px;box-shadow:0 6px 24px rgb(0 0 0/.18);white-space:nowrap}
+.upd[hidden]{display:none}
+.upd button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:var(--wal);font-size:13px;font-weight:500}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
 .app{display:block}
@@ -171,6 +174,7 @@ textarea{width:100%;min-height:110px;border:0;border-radius:18px;padding:14px 16
 </style>
 </head>
 <body>
+<div class="upd" id="upd" hidden>새 버전이 나왔어요<button id="updBtn">지금 업데이트</button></div>
 <div class="app">
   <nav class="tabs" aria-label="페이지">
     <div class="brand serif"><img src="icon-192.png" alt="">고양이 캘린더</div>
@@ -549,6 +553,20 @@ $('pg-items').addEventListener('change',ev=>{
   save('settings');el.blur();render();
 });
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
+
+// ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
+const APP_VERSION='2026-12-05b';
+async function checkUpdate(){
+  if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
+  try{
+    const html=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');
+    const m=html.match(/APP_VERSION='([^']+)'/);
+    if(m&&m[1]!==APP_VERSION)$('upd').hidden=false;
+  }catch(e){}
+}
+$('updBtn').addEventListener('click',()=>location.reload());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+setTimeout(checkUpdate,1500);
 
 go(location.hash.slice(1));
 boot();
