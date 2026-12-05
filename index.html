@@ -14,7 +14,7 @@
 <script>try{const t=localStorage.getItem('catcal-theme');if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, calm and refined, like a salon's printed booking calendar
    IDEA a warm-greige home app: a drawer of pages (홈·달력·기록·설정), one job per page
@@ -164,6 +164,10 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin:12px 0;border-radius:999px;background:light-dark(rgb(255 255 255/.55),rgb(255 255 255/.06))}
 .seg button{min-height:42px;border:0;border-radius:999px;background:transparent;font-size:14px;color:var(--mut)}
 .seg button[aria-pressed=true]{background:var(--wal);color:var(--van);font-weight:500}
+#mTitle{display:flex;align-items:baseline;gap:16px}
+#mTitle .mn{font:300 clamp(56px,7vw,76px)/.9 "Noto Serif KR",serif;letter-spacing:-.03em}
+#mTitle .my{display:inline-flex;align-items:center;gap:12px;font:400 clamp(20px,2.4vw,25px)/1 "Noto Serif KR",serif;letter-spacing:.04em}
+#mTitle .my i{display:block;width:1px;height:.85em;background:currentColor;opacity:.55}
 .calfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:14px}
 .calfoot .hint{margin:0 0 0 4px}
 .dueTg{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;color:var(--ink)}
@@ -447,9 +451,10 @@ function render(){
 }
 function renderCal(){
   const {y,m}=view;
-  $('mTitle').textContent=`${y}년 ${m+1}월`;
+  $('mTitle').innerHTML=`<span class="mn">${m+1}</span><span class="my">월<i aria-hidden="true"></i>${y}</span>`;
+  $('mTitle').setAttribute('aria-label',`${y}년 ${m+1}월`);
   const cc=curCat(),info=[cc.name,cc.breed,ageText(cc.birth)].filter(Boolean).join(' · ');
-  $('mSub').textContent=`( ${info} | ${m+1}월 )`;
+  $('mSub').textContent=`( ${info} )`;
   const first=new Date(y,m,1),start=addD(first,-first.getDay());
   const last=new Date(y,m+1,0),cells=Math.ceil((first.getDay()+last.getDate())/7)*7;
   const showDue=S.showDue!==false;
@@ -568,7 +573,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05u';
+const APP_VERSION='2026-12-05v';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
