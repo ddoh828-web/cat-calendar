@@ -125,6 +125,7 @@ body::after{left:-60px;top:120px;transform:scaleX(-1) rotate(150deg);opacity:.2}
 .dlg .disp .paw{color:var(--latte);font-size:.7em;margin-right:8px;vertical-align:.08em;transform:rotate(-14deg)}
 .day{position:relative}
 .day.has::after{content:"";position:absolute;right:6px;bottom:6px;width:18px;height:18px;background:var(--latte);opacity:.85;-webkit-mask:var(--paw) center/contain no-repeat;mask:var(--paw) center/contain no-repeat;transform:rotate(16deg)}
+.day.soon::after{content:"";position:absolute;right:6px;bottom:6px;width:18px;height:18px;background:var(--latte);opacity:.35;-webkit-mask:var(--paw) center/contain no-repeat;mask:var(--paw) center/contain no-repeat;transform:rotate(-14deg)}
 .day.today .n{position:relative}
 .sw::after{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23C9A9A3'%3E%3Cellipse cx='12' cy='16.2' rx='5.4' ry='4.6'/%3E%3Cellipse cx='5.3' cy='10.4' rx='2.2' ry='2.7' transform='rotate%28-18 5.3 10.4%29'/%3E%3Cellipse cx='9.4' cy='6.4' rx='2.3' ry='2.9' transform='rotate%28-6 9.4 6.4%29'/%3E%3Cellipse cx='14.6' cy='6.4' rx='2.3' ry='2.9' transform='rotate%286 14.6 6.4%29'/%3E%3Cellipse cx='18.7' cy='10.4' rx='2.2' ry='2.7' transform='rotate%2818 18.7 10.4%29'/%3E%3C/svg%3E") center/15px no-repeat}
 .memo-dot{width:5px;height:5px;border-radius:50%;background:var(--mut);margin-top:auto}
@@ -170,11 +171,8 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 #mTitle .my i{display:block;width:1px;height:.85em;background:currentColor;opacity:.55}
 .calfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:14px}
 .calfoot .hint{margin:0 0 0 4px}
-.dueTg{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;color:var(--ink)}
-.dueTg .sw{width:40px;height:24px}
-.dueTg .sw::after{width:18px;height:18px}
-.dueTg[aria-pressed=true] .sw{background:var(--wal)}
-.dueTg[aria-pressed=true] .sw::after{transform:translateX(16px)}
+.dueTg{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 16px 0 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;color:var(--ink)}
+.dueTg .paw{color:var(--latte);font-size:15px;transform:rotate(-12deg)}
 .box>.t:last-child{border-bottom:0}
 .hd{font-size:13px;color:var(--mut);margin:14px 0 4px}
 .box>.add,.box>.btns{margin:16px 0 14px}
@@ -184,7 +182,7 @@ textarea{display:block;width:100%;min-height:110px;margin:12px 0;border:0;border
 .upd[hidden]{display:none}
 .upd button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--van);color:var(--wal);font-size:13px;font-weight:500}
 @media(max-width:760px){
-.day.has::after{right:3px;bottom:3px;width:13px;height:13px}
+.day.has::after,.day.soon::after{right:3px;bottom:3px;width:13px;height:13px}
 body::before{width:200px;height:390px;right:-40px}
 body::after{width:200px;height:390px}
 .app{display:block}
@@ -242,7 +240,7 @@ body::after{width:200px;height:390px}
         </div>
       </header>
       <div class="grid" id="grid"></div>
-      <div class="calfoot"><p class="hint">날짜를 누르면 그날 기록이 바로 열려요.</p><button class="dueTg" data-due-tg aria-pressed="true"><span>예정일 점선</span><b class="sw" aria-hidden="true"></b></button></div>
+      <div class="calfoot"><p class="hint">날짜를 누르면 그날 기록이 바로 열려요.</p><button class="dueTg" data-due-tg aria-pressed="true"><i class="paw" aria-hidden="true"></i><span id="dueTxt">예정 숨기기</span></button></div>
       <div class="legend" id="legend"></div>
     </main>
   </div>
@@ -459,6 +457,7 @@ function renderCal(){
   const last=new Date(y,m+1,0),cells=Math.ceil((first.getDay()+last.getDate())/7)*7;
   const showDue=S.showDue!==false;
   for(const b of document.querySelectorAll('[data-due-tg]'))b.setAttribute('aria-pressed',showDue);
+  $('dueTxt').textContent=showDue?'예정 숨기기':'예정 보기';
   const dueMap={},gridEnd=addD(start,cells-1);
   for(const t of S.types){
     const n=nextDue(t);if(!n)continue;
@@ -470,13 +469,13 @@ function renderCal(){
   let h=WD.map((w,i)=>`<div class="wd ${i===0?'su':i===6?'sa':''}">${w}</div>`).join('');
   for(let i=0;i<cells;i++){
     const d=addD(start,i),k=key(d),e=entry(k,false);
-    const e0=entry(k,false),cls=['day',e0&&e0.d.length?'has':'',d.getMonth()!==m?'out':'',d.getDay()===0?'su':d.getDay()===6?'sa':'',k===TK?'today':''].join(' ');
+    const e0=entry(k,false),has=!!(e0&&e0.d.length),soon=!showDue&&!has&&(dueMap[k]||[]).length>0,cls=['day',has?'has':'',soon?'soon':'',d.getMonth()!==m?'out':'',d.getDay()===0?'su':d.getDay()===6?'sa':'',k===TK?'today':''].join(' ');
     const pills=(e?e.d:[]).map(typeById).filter(Boolean).map(t=>`<span class="p" style="--c:${esc(t.color)}" title="${esc(t.name)}">${esc(t.s||t.name)}</span>`).join('');
     const due=(showDue?dueMap[k]||[]:[]).filter(t=>!(e&&e.d.includes(t.id))).map(t=>`<span class="p due" style="--c:${esc(t.color)}" title="${esc(t.name)} 예정">${esc(t.s||t.name)}</span>`).join('');
     h+=`<button class="${cls}" data-k="${k}" aria-pressed="${k===sel}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일"><span class="n num">${d.getDate()}</span><span class="pills">${pills}${due}</span>${e&&e.m?'<span class="memo-dot" title="메모 있음"></span>':''}</button>`;
   }
   $('grid').innerHTML=h;
-  $('legend').innerHTML=S.types.map(t=>`<span><i style="--c:${esc(t.color)}"></i>${esc(t.name)}</span>`).join('')+(showDue?'<span>점선 칸 = 주기에 따른 예정일</span>':'');
+  $('legend').innerHTML=S.types.map(t=>`<span><i style="--c:${esc(t.color)}"></i>${esc(t.name)}</span>`).join('')+(showDue?'<span>점선 칸 = 주기에 따른 예정일</span>':'<span>흐린 발바닥 = 예정일이 있는 날</span>');
 }
 function renderDay(){
   const d=parse(sel),e=entry(sel,false);
@@ -573,7 +572,7 @@ $('pg-items').addEventListener('change',ev=>{
 $('pg-items').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
 
 // ---------- 새 버전 확인 (홈 화면 앱은 새로고침 버튼이 없어서) ----------
-const APP_VERSION='2026-12-05v';
+const APP_VERSION='2026-12-05w';
 async function checkUpdate(){
   if(window.claude||!/^https?:$/.test(location.protocol)||!$('upd').hidden)return;
   try{
